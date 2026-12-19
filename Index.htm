@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0d0f" />
+  <title>AI Studio</title>
+  <style>
+    :root {
+      --bg: #0d0d0f;
+      --surface: #16161a;
+      --surface-2: #202027;
+      --border: #30303a;
+      --text: #f3f3f6;
+      --muted: #9a9aa8;
+      --accent: #ffffff;
+      --accent-text: #0d0d0f;
+      --ok: #34c759;
+      --warn: #ffb020;
+      --danger: #ff4d4f;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      padding-bottom: 76px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0d0d0f;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .ep-select {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .upload-box {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-2);
+      padding: 22px 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .upload-box:active { border-color: var(--accent); }
+    .upload-box strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .upload-box span { font-size: 12px; color: var(--muted); }
+
+    .file-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 5;
+      font-size: 200px;
+    }
+
+    .preview-box {
+      margin-top: 12px;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .preview-box img,
+    .preview-box video {
+      max-width: 100%;
+      max-height: 360px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 4px;
+    }
+    label.field-label:first-child { margin-top: 0; }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    textarea { min-height: 86px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 96px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: rgba(255, 77, 79, 0.45);
+      background: transparent;
+    }
+    button.small {
+      flex: 0 0 auto;
+      min-width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    button:disabled { opacity: 0.45; }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 2px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .setup-box {
+      margin-top: 10px;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid var(--warn);
+      background: rgba(255, 176, 32, 0.08);
+      font-size: 13px;
+    }
+
+    .alert {
+      display: none;
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .alert.show { display: block; }
+    .alert.ok { border-color: var(--ok); color: #b7f5c6; }
+    .alert.warn { border-color: var(--warn); color: #ffe1a8; }
+    .alert.err { border-color: var(--danger); color: #ffb3b4; }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+    .list-item.active-ep { border-color: var(--accent); }
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .list-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .gallery-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card img,
+    .gallery-card video {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      background: #000;
+    }
+    .gallery-info {
+      padding: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      flex: 1;
+    }
+    .gallery-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gallery-actions {
+      display: flex;
+      border-top: 1px solid var(--border);
+    }
+    .gallery-actions button {
+      border: none;
+      border-radius: 0;
+      padding: 8px 4px;
+      font-size: 12px;
+      min-width: 0;
+      background: transparent;
+    }
+    .gallery-actions button + button { border-left: 1px solid var(--border); }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: #0d0d0f;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+    .nav-btn {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 0;
+      padding: 6px;
+    }
+    .nav-btn.active {
+      color: var(--text);
+      box-shadow: inset 0 2px 0 var(--accent);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">AI STUDIO</div>
+    <select id="quickEndpointSelect" class="ep-select" aria-label="Aktív végpont"></select>
+  </header>
+
+  <main>
+    <section id="tab-edit" class="tab-panel active">
+      <div class="card">
+        <div class="card-head">
+          <span>1. Kép kiválasztása (opcionális)</span>
+          <button id="clearMediaBtn" class="small hidden" type="button">Törlés</button>
+        </div>
+
+        <div class="upload-box">
+          <input type="file" id="fileInput" accept="image/*,video/*" class="file-overlay" />
+          <strong>Koppints ide kép vagy videó feltöltéséhez</strong>
+          <span>Kép nélkül újat generál, videónál az aktuális képkockát szerkeszti</span>
+        </div>
+
+        <div id="inputPreviewWrap" class="preview-box hidden">
+          <img id="inputImg" class="hidden" alt="Feltöltött kép" />
+          <video id="inputVideo" class="hidden" controls playsinline></video>
+        </div>
+        <div id="inputMeta" class="meta-row hidden"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <span>2. Mit csináljon vele?</span>
+          <span id="modeTag" style="text-transform:none; font-weight:500;"></span>
+        </div>
+
+        <textarea id="promptInput" placeholder="Írd le mit csináljon a képpel... Pl.: Cseréld le a hátteret sötét, modern műhelyre"></textarea>
+
+        <div id="quickChips" class="chips"></div>
+
+        <div id="workerSetupBox" class="setup-box hidden">
+          <div style="margin-bottom:6px;">
+            <strong>Illeszd be a saját Cloudflare Worker címedet:</strong>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="url" id="quickWorkerUrl" placeholder="https://ai-szerkeszto.neved.workers.dev" style="flex:1;" />
+            <button id="saveWorkerUrlBtn" class="small primary" type="button">Mentés & Teszt</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="runBtn" class="primary" type="button">Végrehajtás</button>
+          <button id="cancelBtn" class="danger hidden" type="button">Megszakítás</button>
+        </div>
+
+        <div id="statusBox" class="alert"></div>
+      </div>
+
+      <div id="resultCard" class="card hidden">
+        <div class="card-head">
+          <span>3. Elkészült eredmény</span>
+          <span id="resultMeta" style="text-transform:none; font-weight:400;"></span>
+        </div>
+
+        <div class="preview-box">
+          <img id="resultImg" class="hidden" alt="Szerkesztett kép" />
+          <video id="resultVideo" class="hidden" controls playsinline></video>
+        </div>
+
+        <div class="btn-row">
+          <button id="downloadBtn" class="primary" type="button">Mentés</button>
+          <button id="shareBtn" type="button">Megosztás</button>
+          <button id="reuseBtn" type="button">Tovább szerk.</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <span>Helyben mentett képek</span>
+          <button id="clearHistoryBtn" class="small danger" type="button">Mind törlése</button>
+        </div>
+        <div id="historyEmpty" style="color:var(--muted); font-size:13px;">Még nincs mentett eredmény.</div>
+        <div id="historyGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-endpoints" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <span>Végpontok kapcsolása</span>
+          <button id="newEpBtn" class="small primary" type="button">+ Új</button>
+        </div>
+        <div id="endpointList"></div>
+      </div>
+
+      <div id="epFormCard" class="card hidden">
+        <div class="card-head">
+          <span id="epFormTitle">Végpont beállítása</span>
+          <button id="closeEpBtn" class="small" type="button">Bezár</button>
+        </div>
+
+        <input type="hidden" id="epId" />
+
+        <label class="field-label" for="epName">Megnevezés</label>
+        <input type="text" id="epName" placeholder="Pl.: Cloudflare AI vagy Saját PC" />
+
+        <label class="field-label" for="epType">Típus</label>
+        <select id="epType">
+          <option value="cloudflare">Cloudflare Workers AI (FLUX.2 klein 4B)</option>
+          <option value="local_cmd">Helyi parancsok (Offline, net nélkül)</option>
+          <option value="custom_api">Saját PC / Egyéni szerver (kép és videó)</option>
+        </select>
+
+        <div id="epRemoteFields">
+          <label class="field-label" for="epUrl">Végpont URL</label>
+          <input type="url" id="epUrl" placeholder="https://ai-szerkeszto.neved.workers.dev" />
+
+          <div id="epModelWrap">
+            <label class="field-label" for="epModel">Modell azonosító</label>
+            <input type="text" id="epModel" placeholder="@cf/black-forest-labs/flux-2-klein-4b" />
+          </div>
+
+          <div id="epKeyWrap" class="hidden">
+            <label class="field-label" for="epKey">Bearer API kulcs (opcionális)</label>
+            <input type="password" id="epKey" placeholder="Csak ha a szervered kéri" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="saveEpBtn" class="primary" type="button">Mentés</button>
+          <button id="testEpBtn" type="button">Teszt</button>
+          <button id="deleteEpBtn" class="danger hidden" type="button">Törlés</button>
+        </div>
+        <div id="epTestBox" class="alert"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="edit" type="button">Szerkesztés</button>
+    <button class="nav-btn" data-tab="history" type="button">Mentések</button>
+    <button class="nav-btn" data-tab="endpoints" type="button">Végpontok</button>
+  </nav>
+
+  <script>
+    (() => {
+      const DEFAULT_WORKER_URL = "https://ai-szerkeszto.balogh-janos86.workers.dev";
+
+      const STORAGE_KEY = 'ai_media_studio_apk_v1';
+      let memStore = {};
+      let memHistory = [];
+
+      const deepClone = (o) => JSON.parse(JSON.stringify(o));
+      const safeGet = (k) => { try { return localStorage.getItem(k); } catch { return memStore[k] || null; } };
+      const safeSet = (k, v) => { memStore[k] = v; try { localStorage.setItem(k, v); } catch {} };
+
+      const DEFAULT_CONFIG = {
+        activeId: 'cf_flux2',
+        endpoints: [
+          {
+            id: 'cf_flux2',
+            name: 'Cloudflare AI (FLUX.2)',
+            type: 'cloudflare',
+            url: DEFAULT_WORKER_URL,
+            model: '@cf/black-forest-labs/flux-2-klein-4b',
+            apiKey: ''
+          },
+          {
+            id: 'local_cmd',
+            name: 'Helyi parancsok (Offline)',
+            type: 'local_cmd',
+            url: '',
+            model: '',
+            apiKey: ''
+          },
+          {
+            id: 'home_pc',
+            name: 'Saját PC / Egyéni szerver',
+            type: 'custom_api',
+            url: 'http://100.64.0.1:8000/api/edit',
+            model: '',
+            apiKey: ''
+          }
+        ]
+      };
+
+      let config = loadConfig();
+      let currentFile = null;
+      let currentFileUrl = null;
+      let currentResultBlob = null;
+      let currentResultMime = '';
+      let currentResultName = 'ai_kep.jpg';
+      let abortCtrl = null;
+      let galleryUrls = [];
+
+      const el = (id) => document.getElementById(id);
+
+      function normalizeUrl(raw) {
+        let u = (raw || '').trim();
+        if (!u) return '';
+        if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+        return u.replace(/\/+$/, '');
+      }
+
+      function loadConfig() {
+        try {
+          const raw = safeGet(STORAGE_KEY);
+          if (!raw) return deepClone(DEFAULT_CONFIG);
+          const parsed = JSON.parse(raw);
+          if (!parsed.endpoints || !parsed.endpoints.length) return deepClone(DEFAULT_CONFIG);
+          if (DEFAULT_WORKER_URL) {
+            const cf = parsed.endpoints.find(e => e.id === 'cf_flux2');
+            if (cf && !cf.url) cf.url = normalizeUrl(DEFAULT_WORKER_URL);
+          }
+          return parsed;
+        } catch {
+          return deepClone(DEFAULT_CONFIG);
+        }
+      }
+
+      function saveConfig() {
+        safeSet(STORAGE_KEY, JSON.stringify(config));
+        renderQuickSelect();
+        renderEndpointList();
+        syncUI();
+      }
+
+      function getActiveEp() {
+        return config.endpoints.find(e => e.id === config.activeId) || config.endpoints[0];
+      }
+
+      const DB_NAME = 'AIMediaStudioAPK1';
+      const DB_STORE = 'items';
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IDB'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE, { keyPath: 'id', autoIncrement: true });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveHistoryItem(item) {
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).add(item);
+            tx.oncomplete = res;
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch {
+          memHistory.unshift({ ...item, id: Date.now() });
+        }
+      }
+
+      async function loadHistoryItems() {
+        try {
+          const db = await openDB();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction(DB_STORE, 'readonly');
+            const req = tx.objectStore(DB_STORE).getAll();
+            req.onsuccess = () => res(req.result.reverse());
+            req.onerror = () => rej(req.error);
+          });
+        } catch {
+          return memHistory;
+        }
+      }
+
+      async function deleteHistoryItem(id) {
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).delete(id);
+            tx.oncomplete = res;
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch {
+          memHistory = memHistory.filter(i => i.id !== id);
+        }
+      }
+
+      async function clearAllHistory() {
+        try {
+          const db = await openDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(DB_STORE, 'readwrite');
+            tx.objectStore(DB_STORE).clear();
+            tx.oncomplete = res;
+            tx.onerror = () => rej(tx.error);
+          });
+        } catch {
+          memHistory = [];
+        }
+      }
+
+      function showStatus(msg, type = 'ok') {
+        const box = el('statusBox');
+        box.className = `alert show ${type}`;
+        box.innerHTML = msg;
+      }
+
+      function clearStatus() {
+        el('statusBox').className = 'alert';
+        el('statusBox').textContent = '';
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
+          if (tab === 'history') renderHistory();
+        });
+      });
+
+      function renderQuickSelect() {
+        const sel = el('quickEndpointSelect');
+        sel.innerHTML = '';
+        config.endpoints.forEach(ep => {
+          const opt = document.createElement('option');
+          opt.value = ep.id;
+          opt.textContent = ep.name;
+          if (ep.id === config.activeId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      el('quickEndpointSelect').addEventListener('change', (e) => {
+        config.activeId = e.target.value;
+        saveConfig();
+        clearStatus();
+      });
+
+      function syncUI() {
+        const ep = getActiveEp();
+        if (!ep) return;
+        el('modeTag').textContent =
+          ep.type === 'cloudflare' ? 'FLUX.2 klein 4B' :
+          ep.type === 'local_cmd' ? 'Offline mód' : 'Egyéni szerver';
+
+        el('workerSetupBox').classList.toggle('hidden', !(ep.type === 'cloudflare' && !ep.url));
+
+        const chips = ep.type === 'local_cmd'
+          ? ['fekete-fehér, élesebb', 'világosabb, élénkebb', 'szépia', 'forgasd jobbra', 'tükrözd', 'vágd négyzetre, 1080px', 'írj rá: KÉSZ']
+          : ['Cseréld le a hátteret sötét műhelyre', 'Tedd napsütéses, éles fotóvá', 'Változtasd a színt matt feketére', 'Change background to dark studio, dramatic lighting'];
+
+        const wrap = el('quickChips');
+        wrap.innerHTML = '';
+        chips.forEach(text => {
+          const c = document.createElement('span');
+          c.className = 'chip';
+          c.textContent = text;
+          c.onclick = () => { el('promptInput').value = text; };
+          wrap.appendChild(c);
+        });
+      }
+
+      async function verifyWorkerUrl(url) {
+        const resp = await fetch(url, { method: 'GET' });
+        const data = await resp.json().catch(() => null);
+        if (resp.ok && data && data.ok) {
+          if (data.ai_bound) return { ok: true, msg: 'Kapcsolat rendben, a Workers AI aktív!' };
+          return { ok: false, msg: 'A Worker él, de hiányzik az AI binding.' };
+        }
+        return { ok: false, msg: `A végpont válaszolt (HTTP ${resp.status}), de nem a várt Worker kód fut rajta.` };
+      }
+
+      el('saveWorkerUrlBtn').addEventListener('click', async () => {
+        const url = normalizeUrl(el('quickWorkerUrl').value);
+        if (!url) return showStatus('Illeszd be a Worker URL-t!', 'warn');
+        const ep = getActiveEp();
+        ep.url = url;
+        saveConfig();
+        showStatus('Kapcsolat ellenőrzése...', 'warn');
+        try {
+          const res = await verifyWorkerUrl(url);
+          showStatus(res.msg, res.ok ? 'ok' : 'warn');
+        } catch (err) {
+          showStatus(`Nem sikerült elérni: ${escapeHtml(err.message)}`, 'err');
+        }
+      });
+
+      function loadFile(file) {
+        if (!file) return;
+        if (currentFileUrl) URL.revokeObjectURL(currentFileUrl);
+        currentFile = file;
+        currentFileUrl = URL.createObjectURL(file);
+
+        const isVideo = file.type.startsWith('video/');
+        el('inputPreviewWrap').classList.remove('hidden');
+        el('clearMediaBtn').classList.remove('hidden');
+        el('inputMeta').classList.remove('hidden');
+
+        el('inputImg').classList.toggle('hidden', isVideo);
+        el('inputVideo').classList.toggle('hidden', !isVideo);
+        if (isVideo) el('inputVideo').src = currentFileUrl;
+        else { el('inputVideo').removeAttribute('src'); el('inputImg').src = currentFileUrl; }
+
+        el('inputMeta').innerHTML = `<span>${escapeHtml(file.name)}</span><span>${(file.size / (1024 * 1024)).toFixed(2)} MB</span>`;
+        clearStatus();
+      }
+
+      el('fileInput').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) loadFile(f);
+        e.target.value = '';
+      });
+
+      el('clearMediaBtn').addEventListener('click', () => {
+        if (currentFileUrl) URL.revokeObjectURL(currentFileUrl);
+        currentFile = null;
+        currentFileUrl = null;
+        el('inputPreviewWrap').classList.add('hidden');
+        el('clearMediaBtn').classList.add('hidden');
+        el('inputMeta').classList.add('hidden');
+        el('inputImg').src = '';
+        el('inputVideo').removeAttribute('src');
+        clearStatus();
+      });
+
+      async function getPreparedCanvas(maxDim = 1024) {
+        const isVideo = currentFile.type.startsWith('video/');
+        const srcEl = isVideo ? el('inputVideo') : el('inputImg');
+        const w = isVideo ? srcEl.videoWidth : srcEl.naturalWidth;
+        const h = isVideo ? srcEl.videoHeight : srcEl.naturalHeight;
+        if (!w || !h) throw new Error('A kép/videó még nem töltődött be.');
+        let tw = w, th = h;
+        if (maxDim > 0 && Math.max(w, h) > maxDim) {
+          const ratio = maxDim / Math.max(w, h);
+          tw = Math.round(w * ratio);
+          th = Math.round(h * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = tw;
+        canvas.height = th;
+        canvas.getContext('2d').drawImage(srcEl, 0, 0, tw, th);
+        return canvas;
+      }
+
+      async function runCloudflareAI(ep, prompt) {
+        if (!ep.url) {
+          showStatus('Add meg a Cloudflare Worker címedet, vagy válts felül Offline módra.', 'warn');
+          return;
+        }
+        const fd = new FormData();
+        fd.append('prompt', prompt);
+        fd.append('model', ep.model || '@cf/black-forest-labs/flux-2-klein-4b');
+
+        if (currentFile) {
+          showStatus('Kép küldése és AI szerkesztés folyamatban...', 'warn');
+          const canvas = await getPreparedCanvas(1024);
+          const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.9));
+          fd.append('input_image_0', blob, 'input.jpg');
+        } else {
+          showStatus('Új kép generálása folyamatban...', 'warn');
+        }
+
+        const resp = await fetch(ep.url, { method: 'POST', body: fd, signal: abortCtrl.signal });
+        const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+
+        if (!resp.ok) {
+          let errMsg = `HTTP ${resp.status}`;
+          if (ctype.includes('application/json')) {
+            const j = await resp.json().catch(() => ({}));
+            if (j.error) errMsg = j.error;
+          }
+          throw new Error(errMsg);
+        }
+
+        if (ctype.startsWith('image/')) {
+          const blob = await resp.blob();
+          const ext = ctype.includes('png') ? 'png' : 'jpg';
+          await showResultBlob(blob, ctype, `flux2_${Date.now()}.${ext}`, prompt, ep.name);
+          showStatus('Elkészült és elmentve a Mentések közé!', 'ok');
+        } else {
+          throw new Error('Nem kép érkezett vissza a szervertől.');
+        }
+      }
+
+      async function runLocalCommand(prompt) {
+        if (!currentFile) { showStatus('Offline módban előbb tölts fel egy képet!', 'warn'); return; }
+        const p = prompt.toLowerCase();
+        const filters = [];
+        let rotateDeg = 0, flipH = false, cropSquare = false, maxPx = 0, overlayText = '';
+        const applied = [];
+
+        if (/fekete[- ]?feh[ée]r|\bff\b|sz[üu]rke|monokr[óo]m/.test(p)) { filters.push('grayscale(100%)'); applied.push('fekete-fehér'); }
+        if (/sz[ée]pia|retro|vintage/.test(p)) { filters.push('sepia(85%)'); applied.push('szépia'); }
+        if (/negat[íi]v|invert/.test(p)) { filters.push('invert(100%)'); applied.push('negatív'); }
+        if (/vil[áa]gos|f[ée]nyes/.test(p)) { filters.push('brightness(130%)'); applied.push('világosabb'); }
+        if (/s[öo]t[ée]t/.test(p)) { filters.push('brightness(72%)'); applied.push('sötétebb'); }
+        if (/kontraszt|[ée]les/.test(p)) { filters.push('contrast(135%)'); applied.push('kontrasztosabb'); }
+        if (/[ée]l[ée]nk|sz[íi]nes/.test(p)) { filters.push('saturate(155%)'); applied.push('élénkebb'); }
+        if (/elmos|hom[áa]ly|blur/.test(p)) { filters.push('blur(3px)'); applied.push('elmosás'); }
+        if (/forga/.test(p)) {
+          if (/bal/.test(p)) { rotateDeg = 270; applied.push('forgatás balra'); }
+          else if (/180/.test(p)) { rotateDeg = 180; applied.push('180°'); }
+          else { rotateDeg = 90; applied.push('forgatás jobbra'); }
+        }
+        if (/t[üu]kr[öo]z/.test(p)) { flipH = true; applied.push('tükrözés'); }
+        if (/n[ée]gyzet|1:1/.test(p)) { cropSquare = true; applied.push('négyzetre vágás'); }
+        const pxMatch = p.match(/(\d{3,4})\s*px/);
+        if (pxMatch) { maxPx = parseInt(pxMatch[1], 10); applied.push(`max ${maxPx}px`); }
+        const textMatch = prompt.match(/(?:írj rá|szöveg)\s*:\s*(.+)$/i) || prompt.match(/"([^"]+)"/);
+        if (textMatch) { overlayText = textMatch[1].trim(); applied.push(`felirat: "${overlayText}"`); }
+
+        if (!applied.length) {
+          showStatus('Ezt a parancsot a Cloudflare AI (FLUX.2) mód érti – válts rá felül!', 'warn');
+          return;
+        }
+
+        const base = await getPreparedCanvas(maxPx || 2048);
+        let sx = 0, sy = 0, sw = base.width, sh = base.height;
+        if (cropSquare) {
+          const side = Math.min(sw, sh);
+          sx = Math.round((sw - side) / 2);
+          sy = Math.round((sh - side) / 2);
+          sw = side; sh = side;
+        }
+        const swap = rotateDeg === 90 || rotateDeg === 270;
+        const out = document.createElement('canvas');
+        out.width = swap ? sh : sw;
+        out.height = swap ? sw : sh;
+        const ctx = out.getContext('2d');
+        if (filters.length) ctx.filter = filters.join(' ');
+        ctx.save();
+        ctx.translate(out.width / 2, out.height / 2);
+        if (rotateDeg) ctx.rotate((rotateDeg * Math.PI) / 180);
+        if (flipH) ctx.scale(-1, 1);
+        ctx.drawImage(base, sx, sy, sw, sh, -sw / 2, -sh / 2, sw, sh);
+        ctx.restore();
+
+        if (overlayText) {
+          ctx.filter = 'none';
+          const fs = Math.max(24, Math.round(out.width * 0.065));
+          ctx.font = `700 ${fs}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.lineWidth = Math.max(4, fs * 0.14);
+          ctx.strokeStyle = 'rgba(0,0,0,0.85)';
+          ctx.fillStyle = '#ffffff';
+          const y = out.height - Math.round(fs * 0.8);
+          ctx.strokeText(overlayText, out.width / 2, y);
+          ctx.fillText(overlayText, out.width / 2, y);
+        }
+
+        const blob = await new Promise(res => out.toBlob(res, 'image/jpeg', 0.92));
+        await showResultBlob(blob, 'image/jpeg', `offline_${Date.now()}.jpg`, prompt, 'Offline mód');
+        showStatus(`Végrehajtva: ${applied.join(', ')}.`, 'ok');
+      }
+
+      async function runCustomAPI(ep, prompt) {
+        if (!ep.url) { showStatus('Nincs beállítva URL ehhez a végponthoz.', 'warn'); return; }
+        showStatus(`Küldés ide: ${ep.url}...`, 'warn');
+        const headers = {};
+        if (ep.apiKey) headers['Authorization'] = `Bearer ${ep.apiKey}`;
+        const fd = new FormData();
+        fd.append('prompt', prompt);
+        if (currentFile) fd.append('file', currentFile, currentFile.name);
+        const resp = await fetch(ep.url, { method: 'POST', headers, body: fd, signal: abortCtrl.signal });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const ctype = (resp.headers.get('content-type') || '').toLowerCase();
+        if (ctype.startsWith('image/') || ctype.startsWith('video/')) {
+          const blob = await resp.blob();
+          const ext = ctype.includes('video') ? 'mp4' : 'png';
+          await showResultBlob(blob, ctype, `pc_${Date.now()}.${ext}`, prompt, ep.name);
+          showStatus('Sikeres feldolgozás!', 'ok');
+        } else {
+          throw new Error('Nem kép vagy videó érkezett vissza.');
+        }
+      }
+
+      el('runBtn').addEventListener('click', async () => {
+        const ep = getActiveEp();
+        const prompt = el('promptInput').value.trim();
+        if (!prompt) { showStatus('Írd be, mit csináljon a képpel!', 'warn'); return; }
+        abortCtrl = new AbortController();
+        el('runBtn').disabled = true;
+        el('cancelBtn').classList.remove('hidden');
+        try {
+          if (ep.type === 'cloudflare') await runCloudflareAI(ep, prompt);
+          else if (ep.type === 'local_cmd') await runLocalCommand(prompt);
+          else await runCustomAPI(ep, prompt);
+        } catch (err) {
+          if (err.name === 'AbortError') showStatus('Megszakítva.', 'warn');
+          else showStatus(`Hiba: ${escapeHtml(err.message)}`, 'err');
+        } finally {
+          el('runBtn').disabled = false;
+          el('cancelBtn').classList.add('hidden');
+          abortCtrl = null;
+        }
+      });
+
+      el('cancelBtn').addEventListener('click', () => { if (abortCtrl) abortCtrl.abort(); });
+
+      function blobToBase64(blob) {
+        return new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(String(r.result).split(',')[1]);
+          r.onerror = rej;
+          r.readAsDataURL(blob);
+        });
+      }
+
+      async function saveBlobToDevice(blob, name, mime) {
+        const cap = window.Capacitor && window.Capacitor.Plugins;
+        if (cap && cap.Filesystem) {
+          const b64 = await blobToBase64(blob);
+          try {
+            await cap.Filesystem.writeFile({
+              path: 'AI_Studio/' + name,
+              data: b64,
+              directory: 'DOCUMENTS',
+              recursive: true
+            });
+            showStatus(`Elmentve: Dokumentumok / AI_Studio / ${escapeHtml(name)}`, 'ok');
+            return;
+          } catch {
+            if (cap.Share) {
+              const saved = await cap.Filesystem.writeFile({ path: name, data: b64, directory: 'CACHE' });
+              await cap.Share.share({ title: name, files: [saved.uri] });
+              return;
+            }
+          }
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }
+
+      async function shareBlobToDevice(blob, name, mime) {
+        const cap = window.Capacitor && window.Capacitor.Plugins;
+        if (cap && cap.Filesystem && cap.Share) {
+          try {
+            const b64 = await blobToBase64(blob);
+            const saved = await cap.Filesystem.writeFile({ path: name, data: b64, directory: 'CACHE' });
+            await cap.Share.share({ title: name, files: [saved.uri] });
+            return;
+          } catch (err) {
+            if (!/cancel/i.test(String(err.message || err))) {
+              showStatus('Megosztási hiba: ' + escapeHtml(err.message || String(err)), 'warn');
+            }
+            return;
+          }
+        }
+        const f = new File([blob], name, { type: mime });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          try { await navigator.share({ files: [f], title: name }); } catch {}
+        } else {
+          saveBlobToDevice(blob, name, mime);
+        }
+      }
+
+      async function showResultBlob(blob, mime, filename, prompt, epName) {
+        currentResultBlob = blob;
+        currentResultMime = mime;
+        currentResultName = filename;
+        const url = URL.createObjectURL(blob);
+        const isVideo = mime.startsWith('video/');
+
+        el('resultCard').classList.remove('hidden');
+        el('resultImg').classList.toggle('hidden', isVideo);
+        el('resultVideo').classList.toggle('hidden', !isVideo);
+        if (isVideo) el('resultVideo').src = url;
+        else el('resultImg').src = url;
+
+        el('resultMeta').textContent = `${Math.round(blob.size / 1024)} KB • ${epName}`;
+        el('resultCard').scrollIntoView({ behavior: 'smooth' });
+
+        await saveHistoryItem({
+          timestamp: Date.now(),
+          name: filename,
+          mimeType: mime,
+          prompt,
+          endpointName: epName,
+          blob
+        });
+      }
+
+      el('downloadBtn').addEventListener('click', () => {
+        if (currentResultBlob) saveBlobToDevice(currentResultBlob, currentResultName, currentResultMime);
+      });
+
+      el('shareBtn').addEventListener('click', () => {
+        if (currentResultBlob) shareBlobToDevice(currentResultBlob, currentResultName, currentResultMime);
+      });
+
+      el('reuseBtn').addEventListener('click', () => {
+        if (!currentResultBlob) return;
+        loadFile(new File([currentResultBlob], currentResultName, { type: currentResultMime }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      async function renderHistory() {
+        galleryUrls.forEach(u => URL.revokeObjectURL(u));
+        galleryUrls = [];
+        const items = await loadHistoryItems();
+        const grid = el('historyGrid');
+        grid.innerHTML = '';
+        el('historyEmpty').classList.toggle('hidden', items.length > 0);
+
+        items.forEach(item => {
+          const url = URL.createObjectURL(item.blob);
+          galleryUrls.push(url);
+          const isVideo = (item.mimeType || '').startsWith('video/');
+          const card = document.createElement('div');
+          card.className = 'gallery-card';
+          card.innerHTML = `
+            ${isVideo ? `<video src="${url}" muted playsinline></video>` : `<img src="${url}" alt="" />`}
+            <div class="gallery-info">
+              <strong>${escapeHtml(item.prompt || item.name)}</strong>
+              <div>${escapeHtml(item.endpointName || '')}</div>
+            </div>
+            <div class="gallery-actions">
+              <button data-a="dl" type="button">Mentés</button>
+              <button data-a="ed" type="button">Szerk.</button>
+              <button data-a="rm" type="button" style="color:var(--danger)">Töröl</button>
+            </div>
+          `;
+          card.querySelector('[data-a="dl"]').onclick = () => saveBlobToDevice(item.blob, item.name, item.mimeType);
+          card.querySelector('[data-a="ed"]').onclick = () => {
+            loadFile(new File([item.blob], item.name, { type: item.mimeType }));
+            document.querySelector('.nav-btn[data-tab="edit"]').click();
+          };
+          card.querySelector('[data-a="rm"]').onclick = async () => {
+            await deleteHistoryItem(item.id);
+            renderHistory();
+          };
+          grid.appendChild(card);
+        });
+      }
+
+      el('clearHistoryBtn').addEventListener('click', async () => {
+        if (!confirm('Törlöd az összes mentett képet?')) return;
+        await clearAllHistory();
+        renderHistory();
+      });
+
+      function renderEndpointList() {
+        const list = el('endpointList');
+        list.innerHTML = '';
+        config.endpoints.forEach(ep => {
+          const active = ep.id === config.activeId;
+          const div = document.createElement('div');
+          div.className = 'list-item' + (active ? ' active-ep' : '');
+          div.innerHTML = `
+            <div class="list-head">
+              <strong>${escapeHtml(ep.name)}</strong>
+              <div style="display:flex; gap:6px;">
+                ${active ? '<span style="font-size:11px;color:var(--ok);align-self:center;">AKTÍV</span>' : '<button class="small" data-a="use" type="button">Aktivál</button>'}
+                <button class="small" data-a="edit" type="button">Szerk.</button>
+              </div>
+            </div>
+            <div class="list-sub">
+              ${ep.type === 'local_cmd' ? 'Helyi feldolgozás internet nélkül' : escapeHtml(ep.url || 'Még nincs megadva URL')}
+              ${ep.model ? ' • ' + escapeHtml(ep.model) : ''}
+            </div>
+          `;
+          const useBtn = div.querySelector('[data-a="use"]');
+          if (useBtn) useBtn.onclick = () => { config.activeId = ep.id; saveConfig(); };
+          div.querySelector('[data-a="edit"]').onclick = () => openEpForm(ep);
+          list.appendChild(div);
+        });
+      }
+
+      function syncEpForm() {
+        const t = el('epType').value;
+        el('epRemoteFields').classList.toggle('hidden', t === 'local_cmd');
+        el('epModelWrap').classList.toggle('hidden', t !== 'cloudflare');
+        el('epKeyWrap').classList.toggle('hidden', t !== 'custom_api');
+      }
+
+      function openEpForm(ep) {
+        el('epFormCard').classList.remove('hidden');
+        el('epTestBox').className = 'alert';
+        el('epId').value = ep ? ep.id : '';
+        el('epName').value = ep ? ep.name : '';
+        el('epType').value = ep ? ep.type : 'cloudflare';
+        el('epUrl').value = ep ? (ep.url || '') : '';
+        el('epModel').value = ep ? (ep.model || '@cf/black-forest-labs/flux-2-klein-4b') : '@cf/black-forest-labs/flux-2-klein-4b';
+        el('epKey').value = ep ? (ep.apiKey || '') : '';
+        el('deleteEpBtn').classList.toggle('hidden', !ep || config.endpoints.length <= 1);
+        syncEpForm();
+        el('epFormCard').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      el('epType').addEventListener('change', syncEpForm);
+      el('newEpBtn').addEventListener('click', () => openEpForm(null));
+      el('closeEpBtn').addEventListener('click', () => el('epFormCard').classList.add('hidden'));
+
+      el('saveEpBtn').addEventListener('click', () => {
+        const name = el('epName').value.trim();
+        if (!name) return alert('Adj meg egy nevet!');
+        const type = el('epType').value;
+        const id = el('epId').value || ('ep_' + Date.now());
+        const obj = {
+          id,
+          name,
+          type,
+          url: type === 'local_cmd' ? '' : normalizeUrl(el('epUrl').value),
+          model: type === 'cloudflare' ? (el('epModel').value.trim() || '@cf/black-forest-labs/flux-2-klein-4b') : '',
+          apiKey: type === 'custom_api' ? el('epKey').value.trim() : ''
+        };
+        const idx = config.endpoints.findIndex(e => e.id === id);
+        if (idx >= 0) config.endpoints[idx] = obj;
+        else config.endpoints.push(obj);
+        config.activeId = id;
+        saveConfig();
+        el('epFormCard').classList.add('hidden');
+      });
+
+      el('testEpBtn').addEventListener('click', async () => {
+        const url = normalizeUrl(el('epUrl').value);
+        const box = el('epTestBox');
+        if (!url) { box.className = 'alert show warn'; box.textContent = 'Adj meg előbb egy URL-t.'; return; }
+        box.className = 'alert show warn';
+        box.textContent = 'Tesztelés...';
+        try {
+          if (el('epType').value === 'cloudflare') {
+            const res = await verifyWorkerUrl(url);
+            box.className = `alert show ${res.ok ? 'ok' : 'warn'}`;
+            box.innerHTML = res.msg;
+          } else {
+            const r = await fetch(url, { method: 'GET' });
+            box.className = 'alert show ok';
+            box.textContent = `Végpont elérhető (HTTP ${r.status}).`;
+          }
+        } catch (err) {
+          box.className = 'alert show err';
+          box.textContent = `Hiba: ${err.message}`;
+        }
+      });
+
+      el('deleteEpBtn').addEventListener('click', () => {
+        const id = el('epId').value;
+        if (config.endpoints.length <= 1) return;
+        config.endpoints = config.endpoints.filter(e => e.id !== id);
+        if (config.activeId === id) config.activeId = config.endpoints[0].id;
+        saveConfig();
+        el('epFormCard').classList.add('hidden');
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      renderQuickSelect();
+      renderEndpointList();
+      syncUI();
+    })();
+  </script>
+</body>
+</html>
