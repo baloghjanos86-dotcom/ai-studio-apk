@@ -97,7 +97,6 @@
   .badge.ok { color: var(--ok); border-color: rgba(52,199,89,0.4); }
   .badge.danger { color: var(--danger); border-color: rgba(255,77,79,0.45); }
 
-  /* Upload & Mask stage */
   .dropzone {
     border: 1px dashed var(--border);
     border-radius: 10px;
@@ -150,7 +149,6 @@
     color: var(--muted);
   }
 
-  /* Mask toolbar */
   .mask-bar {
     margin-top: 10px;
     padding-top: 10px;
@@ -186,7 +184,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Buttons */
   button {
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -229,7 +226,6 @@
   }
   .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
 
-  /* Chips */
   .chips {
     display: flex;
     gap: 6px;
@@ -249,7 +245,6 @@
     white-space: nowrap;
   }
 
-  /* Status box */
   .status {
     margin-top: 10px;
     padding: 10px 12px;
@@ -263,7 +258,6 @@
   .status.err { background: rgba(255,77,79,0.12); border: 1px solid rgba(255,77,79,0.55); color: #ff9a9b; }
   .status.ok { background: rgba(52,199,89,0.12); border: 1px solid rgba(52,199,89,0.5); color: #85e89d; }
 
-  /* Result & Gallery */
   .result-img {
     width: 100%;
     border-radius: 10px;
@@ -306,7 +300,6 @@
     overflow: hidden;
   }
 
-  /* Endpoints */
   .ep-item {
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -321,7 +314,6 @@
   .field { margin-bottom: 10px; }
   .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
 
-  /* Bottom Nav */
   nav {
     position: fixed;
     left: 0;
@@ -358,7 +350,6 @@
 </header>
 
 <main>
-  <!-- SZERKESZTÉS TAB -->
   <section id="tab-edit" class="tab active">
     <div class="card">
       <div class="card-head">
@@ -453,7 +444,6 @@
     </div>
   </section>
 
-  <!-- MENTÉSEK TAB -->
   <section id="tab-saved" class="tab">
     <div class="card">
       <div class="card-head">
@@ -465,7 +455,6 @@
     </div>
   </section>
 
-  <!-- VÉGPONTOK TAB -->
   <section id="tab-endpoints" class="tab">
     <div class="card">
       <div class="card-head">
@@ -530,18 +519,16 @@
     }
   ];
 
-  // State
   let endpoints = loadEndpoints();
   let activeEpId = localStorage.getItem(ACTIVE_KEY) || endpoints[0].id;
   if (!endpoints.some(e => e.id === activeEpId)) activeEpId = endpoints[0].id;
 
-  let currentFile = null;
+  let currentImgBlob = null;
   let currentDataUrl = null;
   let lastResultDataUrl = null;
   let abortCtrl = null;
   let timerId = null;
 
-  // Mask state
   let drawMode = false;
   let eraserMode = false;
   let isDrawing = false;
@@ -550,7 +537,6 @@
   let undoStack = [];
   let lastPt = null;
 
-  // Elements
   const $ = id => document.getElementById(id);
   const epSelect = $("epSelect");
   const fileInput = $("fileInput");
@@ -576,7 +562,6 @@
   const resultImg = $("resultImg");
   const resultTime = $("resultTime");
 
-  // --- Tabs ---
   document.querySelectorAll("nav button").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
@@ -588,7 +573,6 @@
     });
   });
 
-  // --- Endpoints ---
   function loadEndpoints() {
     try {
       const saved = JSON.parse(localStorage.getItem(EP_KEY));
@@ -695,50 +679,67 @@
     }
   });
 
-  // --- Image loading & Mask Canvas ---
+  function dataUrlToBlob(dataUrl) {
+    const parts = dataUrl.split(",");
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || "application/octet-stream";
+    const bin = atob(parts[1]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: mime });
+  }
+
   dropzone.addEventListener("click", () => fileInput.click());
   $("btnChangeImg").addEventListener("click", () => fileInput.click());
   $("btnRemoveImg").addEventListener("click", clearImage);
 
   fileInput.addEventListener("change", () => {
     const f = fileInput.files && fileInput.files[0];
-    if (f) loadImageFile(f);
-    fileInput.value = "";
-  });
-
-  function loadImageFile(file) {
-    currentFile = file;
+    if (!f) return;
     const reader = new FileReader();
     reader.onload = () => {
-      currentDataUrl = reader.result;
-      previewImg.onload = () => {
-        const maxDim = 1024;
-        let cw = previewImg.naturalWidth;
-        let ch = previewImg.naturalHeight;
-        if (Math.max(cw, ch) > maxDim) {
-          const s = maxDim / Math.max(cw, ch);
-          cw = Math.round(cw * s);
-          ch = Math.round(ch * s);
-        }
-        maskCanvas.width = cw;
-        maskCanvas.height = ch;
-        mctx.clearRect(0, 0, cw, ch);
-        undoStack = [];
-        hasMask = false;
-        userTouchedStrength = false;
-        updateMaskUI();
-      };
-      previewImg.src = currentDataUrl;
-      const kb = (file.size / 1024 / 1024).toFixed(2);
-      $("fileMetaText").textContent = `${file.name} (${kb} MB)`;
-      dropzone.classList.add("hidden");
-      previewBox.classList.remove("hidden");
+      fileInput.value = "";
+      loadImageFromDataUrl(reader.result, f.name);
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(f);
+  });
+
+  function loadImageFromDataUrl(dataUrl, labelName) {
+    currentDataUrl = dataUrl;
+    currentImgBlob = null;
+    previewImg.onload = () => {
+      const maxDim = 1024;
+      let cw = previewImg.naturalWidth;
+      let ch = previewImg.naturalHeight;
+      if (Math.max(cw, ch) > maxDim) {
+        const s = maxDim / Math.max(cw, ch);
+        cw = Math.round(cw * s);
+        ch = Math.round(ch * s);
+      }
+      maskCanvas.width = cw;
+      maskCanvas.height = ch;
+      mctx.clearRect(0, 0, cw, ch);
+
+      const imgOff = document.createElement("canvas");
+      imgOff.width = cw;
+      imgOff.height = ch;
+      imgOff.getContext("2d").drawImage(previewImg, 0, 0, cw, ch);
+      currentImgBlob = dataUrlToBlob(imgOff.toDataURL("image/jpeg", 0.92));
+
+      const kb = Math.round(currentImgBlob.size / 1024);
+      $("fileMetaText").textContent = `${labelName || "kep.jpg"} (${cw}×${ch}, ${kb} KB)`;
+
+      undoStack = [];
+      hasMask = false;
+      userTouchedStrength = false;
+      updateMaskUI();
+    };
+    previewImg.src = currentDataUrl;
+    dropzone.classList.add("hidden");
+    previewBox.classList.remove("hidden");
   }
 
   function clearImage() {
-    currentFile = null;
+    currentImgBlob = null;
     currentDataUrl = null;
     hasMask = false;
     drawMode = false;
@@ -878,34 +879,30 @@
   maskCanvas.addEventListener("pointercancel", endStroke);
 
   function exportMaskBlob() {
-    return new Promise(resolve => {
-      if (!hasMask || !maskCanvas.width) return resolve(null);
-      const w = maskCanvas.width, h = maskCanvas.height;
-      const src = mctx.getImageData(0, 0, w, h).data;
-      const off = document.createElement("canvas");
-      off.width = w; off.height = h;
-      const octx = off.getContext("2d");
-      const dstImg = octx.createImageData(w, h);
-      const dst = dstImg.data;
-      let painted = false;
-      for (let i = 0; i < src.length; i += 4) {
-        const on = src[i + 3] > 20;
-        if (on) painted = true;
-        const v = on ? 255 : 0;
-        dst[i] = v; dst[i + 1] = v; dst[i + 2] = v; dst[i + 3] = 255;
-      }
-      if (!painted) return resolve(null);
-      octx.putImageData(dstImg, 0, 0);
-      off.toBlob(b => resolve(b), "image/png");
-    });
+    if (!hasMask || !maskCanvas.width) return null;
+    const w = maskCanvas.width, h = maskCanvas.height;
+    const src = mctx.getImageData(0, 0, w, h).data;
+    const off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    const octx = off.getContext("2d");
+    const dstImg = octx.createImageData(w, h);
+    const dst = dstImg.data;
+    let painted = false;
+    for (let i = 0; i < src.length; i += 4) {
+      const on = src[i + 3] > 20;
+      if (on) painted = true;
+      const v = on ? 255 : 0;
+      dst[i] = v; dst[i + 1] = v; dst[i + 2] = v; dst[i + 3] = 255;
+    }
+    if (!painted) return null;
+    octx.putImageData(dstImg, 0, 0);
+    return dataUrlToBlob(off.toDataURL("image/png"));
   }
 
-  // --- Prompt chips ---
   document.querySelectorAll(".chip").forEach(c => {
     c.addEventListener("click", () => { promptInput.value = c.dataset.p; });
   });
 
-  // --- Execute ---
   btnRun.addEventListener("click", runGeneration);
   btnAbort.addEventListener("click", () => { if (abortCtrl) abortCtrl.abort(); });
 
@@ -918,13 +915,16 @@
     if (!prompt) {
       return setBox(statusBox, "Írj be egy angol leírást a mezőbe.", "err");
     }
+    if (currentDataUrl && !currentImgBlob) {
+      return setBox(statusBox, "A kép még betöltődik, próbáld újra 1 másodperc múlva.", "warn");
+    }
 
     const fd = new FormData();
     fd.append("prompt", prompt);
     fd.append("strength", strengthRange.value);
-    if (currentFile) {
-      fd.append("file", currentFile, currentFile.name || "input.png");
-      const maskBlob = await exportMaskBlob();
+    if (currentImgBlob) {
+      fd.append("file", currentImgBlob, "input.jpg");
+      const maskBlob = exportMaskBlob();
       if (maskBlob) fd.append("mask", maskBlob, "mask.png");
     }
 
@@ -993,16 +993,12 @@
     downloadDataUrl(lastResultDataUrl, `ai-studio-${Date.now()}.jpg`);
   });
 
-  $("btnUseAsInput").addEventListener("click", async () => {
+  $("btnUseAsInput").addEventListener("click", () => {
     if (!lastResultDataUrl) return;
-    const res = await fetch(lastResultDataUrl);
-    const blob = await res.blob();
-    const f = new File([blob], "szerkesztett.jpg", { type: blob.type || "image/jpeg" });
-    loadImageFile(f);
+    loadImageFromDataUrl(lastResultDataUrl, "szerkesztett.jpg");
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  // --- IndexedDB Gallery ---
   function openDb() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, 1);
@@ -1074,7 +1070,6 @@
     }));
   }
 
-  // --- Helpers ---
   function setBox(el, msg, type) {
     el.textContent = msg;
     el.className = "status" + (msg ? ` show ${type}` : "");
@@ -1099,7 +1094,6 @@
     return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
   }
 
-  // Init
   renderEpSelect();
   renderEndpoints();
   updateMaskUI();
