@@ -25,7 +25,6 @@
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; line-height: 1.45; }
   body { min-height: 100vh; padding-bottom: 32px; }
 
-  /* Header */
   header {
     position: sticky; top: 0; z-index: 40;
     background: rgba(11, 11, 13, 0.94);
@@ -62,12 +61,12 @@
   button:active { opacity: 0.82; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
   .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); padding: 11px 16px; font-size: 14px; font-weight: 700; }
+  .btn-auto { background: rgba(52,199,89,0.14); border-color: rgba(52,199,89,0.5); color: #8ff0a4; }
   .btn-danger { background: rgba(255,69,58,0.14); border-color: rgba(255,69,58,0.5); color: #ff8e88; }
   .btn-active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
   .btn-mask-on { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
 
-  /* Layout */
   .wrap { max-width: 1360px; margin: 0 auto; padding: 14px; display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 960px) {
     .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.9fr); align-items: start; }
@@ -84,7 +83,6 @@
   .badge.ok { color: var(--ok); border-color: rgba(52,199,89,0.45); }
   .badge.danger { color: #ff8e88; border-color: rgba(255,69,58,0.45); }
 
-  /* Dropzone & Viewport */
   .dropzone {
     border: 1px dashed #3d3d4d; border-radius: 10px; padding: 38px 16px;
     text-align: center; color: var(--muted); background: var(--surface-2); cursor: pointer;
@@ -96,10 +94,7 @@
     background: #060608; border: 1px solid var(--border); border-radius: 10px;
     overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
   }
-  .stage {
-    position: absolute; top: 0; left: 0; transform-origin: 0 0;
-    will-change: transform;
-  }
+  .stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
   .stage img { display: block; pointer-events: none; user-select: none; }
   #maskCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .viewport.tool-brush, .viewport.tool-eraser { cursor: crosshair; }
@@ -107,6 +102,11 @@
   .viewport.tool-pan:active { cursor: grabbing; }
   .viewport.tool-pipette { cursor: copy; }
 
+  .auto-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    margin-top: 10px; padding: 9px 10px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
   .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row-grow > * { flex: 1; }
@@ -119,7 +119,6 @@
     display: inline-block; vertical-align: middle; background: transparent;
   }
 
-  /* Chips */
   .chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip {
@@ -128,18 +127,15 @@
   }
   .chip:hover { color: var(--text); }
 
-  /* Switch */
   .check-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: 13px; }
   .check-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
   .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
 
-  /* Details / Advanced */
   details { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
   summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: 0.4px; text-transform: uppercase; }
   .adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
   .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
 
-  /* Status */
   .status { margin-top: 10px; padding: 10px 12px; border-radius: 9px; font-size: 13px; display: none; word-break: break-word; }
   .status.show { display: block; }
   .status.warn { background: rgba(255,176,32,0.1); border: 1px solid rgba(255,176,32,0.45); color: #ffd07a; }
@@ -148,7 +144,6 @@
   .en-preview { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; color: var(--muted); display: none; }
   .en-preview.show { display: block; }
 
-  /* Result & Before/After */
   .compare-box {
     position: relative; width: 100%; border-radius: 10px; overflow: hidden;
     background: #000; border: 1px solid var(--border); user-select: none;
@@ -159,7 +154,6 @@
   .compare-line { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 6px #000; pointer-events: none; }
   #retouchCanvas { touch-action: none; cursor: crosshair; }
 
-  /* Gallery */
   .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
   .g-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; overflow: hidden; display: flex; flex-direction: column; }
   .g-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #000; cursor: pointer; }
@@ -177,7 +171,7 @@
     <div class="brand">AI FOTÓSTÚDIÓ HD</div>
     <div class="server-bar">
       <span id="srvDot" class="dot" title="Szerver állapot"></span>
-      <input id="serverUrl" type="url" placeholder="Illeszd be a Colab / Kaggle linket (pl. https://....trycloudflare.com)" />
+      <input id="serverUrl" type="url" placeholder="Illeszd be a Colab linket (pl. https://....trycloudflare.com)" />
       <button id="btnTestSrv" class="btn-sm" type="button">Teszt</button>
       <button id="btnLocalSrv" class="btn-sm" type="button" title="Helyi Termux szerver">Termux</button>
     </div>
@@ -185,11 +179,11 @@
 </header>
 
 <main class="wrap">
-  <!-- BAL OSZLOP: VÁSZON ÉS EREDMÉNY -->
+  <!-- BAL OSZLOP -->
   <div class="col">
     <section class="card">
       <div class="card-head">
-        <span class="label">1. Kép, nagyítás és maszkolás</span>
+        <span class="label">1. Kép és kijelölés</span>
         <div class="row">
           <span id="imgMeta" class="badge">Nincs kép</span>
           <span id="maskBadge" class="badge">Nincs maszk</span>
@@ -200,7 +194,7 @@
 
       <div id="dropzone" class="dropzone">
         <strong>Kattints vagy húzz ide egy képet</strong><br />
-        <span class="muted">Teljes HD felbontás megőrzése (max. 2048 px) – vagy hagyd üresen új kép generálásához</span>
+        <span class="muted">Szerkesztéshez tölts fel fotót – vagy hagyd üresen teljesen új HD kép generálásához</span>
       </div>
 
       <div id="editorWrap" class="hidden">
@@ -211,13 +205,21 @@
           </div>
         </div>
 
-        <!-- Eszközsor -->
+        <!-- 1 kattintásos AI ruha-kijelölés -->
+        <div class="auto-bar">
+          <span class="label" style="margin-right:4px;">1 kattintásos AI maszk:</span>
+          <button id="btnAutoAll" class="btn-sm btn-auto" type="button">Teljes ruha</button>
+          <button id="btnAutoUpper" class="btn-sm btn-auto" type="button">Felső</button>
+          <button id="btnAutoLower" class="btn-sm btn-auto" type="button">Alsó</button>
+        </div>
+
+        <!-- Kézi finomító eszközsor -->
         <div class="toolbar">
           <button id="toolBrush" class="btn-sm btn-mask-on" type="button">Ecset</button>
           <button id="toolEraser" class="btn-sm" type="button">Radír</button>
           <button id="toolPan" class="btn-sm" type="button">Mozgatás</button>
           <button id="toolPipette" class="btn-sm" type="button">
-            <span id="skinSwatch" class="swatch"></span> Bőrszín pipetta
+            <span id="skinSwatch" class="swatch"></span> Bőrszín
           </button>
           <button id="btnClearSkin" class="btn-sm hidden" type="button" title="Automatikus bőrszín">Auto szín</button>
           <span style="flex:1"></span>
@@ -246,7 +248,7 @@
           <button id="btnRemoveImg" class="btn-sm btn-danger" type="button">Kép törlése</button>
         </div>
         <div class="muted" style="margin-top:6px;">
-          Tipp: Nagyíts rá a ruhaszélekre (+ gombbal vagy egérgörgővel), a <strong>Bőrszín pipettával</strong> pedig bökj rá a karjára vagy nyakára, hogy pontosan egyezzen a bőrtónus.
+          Az 1 kattintásos AI maszk automatikusan kijelöli a ruhát és leveszi a bőrszínt is. Ha maradt egy kis pánt vagy felesleges rész, az <strong>Ecset</strong> / <strong>Radír</strong> gombokkal még rájavíthatsz.
         </div>
       </div>
     </section>
@@ -266,12 +268,10 @@
         <button id="viewRetouch" class="btn-sm" type="button">Eredeti visszafestése</button>
       </div>
 
-      <!-- Sima eredmény -->
       <div id="boxResult" class="compare-box">
         <img id="resultImg" alt="Elkészült kép" />
       </div>
 
-      <!-- Előtte / Utána csúszka -->
       <div id="boxCompare" class="hidden">
         <div class="compare-box">
           <img id="cmpBefore" alt="Eredeti" />
@@ -287,7 +287,6 @@
         </div>
       </div>
 
-      <!-- Eredeti visszafestése ecsettel (ha belekapott a kézbe/hajba) -->
       <div id="boxRetouch" class="hidden">
         <div class="compare-box">
           <canvas id="retouchCanvas"></canvas>
@@ -298,7 +297,7 @@
           <span id="retouchVal" class="slider-val">30 px</span>
         </div>
         <div class="muted" style="margin-top:4px;">
-          Húzd végig ott, ahol vissza szeretnéd hozni az eredeti fotó részleteit (pl. ujjak, hajszál, háttér).
+          Húzd végig ott, ahol vissza szeretnéd hozni az eredeti fotó részleteit (pl. ujjak, haj, háttér).
         </div>
       </div>
 
@@ -310,15 +309,15 @@
     </section>
   </div>
 
-  <!-- JOBB OSZLOP: MAGYAR PARANCS, HALADÓ BEÁLLÍTÁSOK, GALÉRIA -->
+  <!-- JOBB OSZLOP -->
   <div class="col">
     <section class="card">
       <div class="card-head">
         <span class="label">2. Magyar nyelvű leírás</span>
-        <span id="modeBadge" class="badge">HD Inpainting</span>
+        <span id="modeBadge" class="badge">Új kép (txt2img)</span>
       </div>
 
-      <textarea id="promptInput" placeholder="Írd le magyarul, mi legyen a befestett területen (pl.: teljesen meztelen nő természetes mellekkel és hassal, a karjához illő természetes bőrszín, valósághű fotó, lágy természetes fény)"></textarea>
+      <textarea id="promptInput" placeholder="Írd le magyarul, mit szeretnél látni (kép nélkül teljesen új HD fotót készít, maszkkal pedig a kijelölt részt alakítja át)"></textarea>
 
       <div class="chips">
         <button type="button" class="chip" data-p="teljesen meztelen felsőtest és derék, természetes mellek, valódi bőrtextúra és pórusok, az archoz és karokhoz illő bőrszín, valósághű nyers fotó, természetes világítás">Meztelen (természetes)</button>
@@ -326,6 +325,18 @@
         <button type="button" class="chip" data-p="teljesen meztelen nő beltéri tükörszelfin, világos természetes bőrtónus az arccal megegyezően, természetes arányú felsőtest, valós szobai világítás, éles fotó">Beltéri tükörszelfi</button>
         <button type="button" class="chip" data-p="piros bikinifelső és alsó, valósághű anyagtextúra, természetes fények, éles fotó">Piros bikini</button>
         <button type="button" class="chip" data-p="fekete bőr motoros dzseki, részletgazdag bőr textúra, természetes fények, éles fotó">Bőrdzseki</button>
+      </div>
+
+      <!-- Képarány választó (csak új képnél látszik) -->
+      <div id="ratioWrap" class="field" style="margin-top:10px;">
+        <label>Képarány (teljesen új képnél)</label>
+        <select id="ratioSelect">
+          <option value="3:4" selected>3:4 – Álló portré (896×1152)</option>
+          <option value="1:1">1:1 – Négyzet (1024×1024)</option>
+          <option value="9:16">9:16 – Teljes álló / telefon (768×1344)</option>
+          <option value="4:3">4:3 – Fekvő fotó (1152×896)</option>
+          <option value="16:9">16:9 – Szélesvásznú (1344×768)</option>
+        </select>
       </div>
 
       <div class="check-row">
@@ -347,8 +358,8 @@
         <summary>Haladó beállítások (Steps, CFG, Maszk, Seed)</summary>
         <div class="adv-grid">
           <div class="field">
-            <label>Lépésszám (Steps: 16–40)</label>
-            <input id="stepsInput" type="number" min="10" max="45" value="28" />
+            <label>Lépésszám (Steps: 16–36)</label>
+            <input id="stepsInput" type="number" min="10" max="45" value="26" />
           </div>
           <div class="field">
             <label>CFG pontosság (3.5–9)</label>
@@ -368,7 +379,7 @@
           </div>
           <div class="field" style="grid-column: 1 / -1;">
             <label>Egyéni negatív prompt (opcionális, angolul)</label>
-            <input id="negInput" type="text" placeholder="Alapértelmezett fotórealisztikus tiltólista aktív" />
+            <input id="negInput" type="text" placeholder="Üresen hagyva automatikus fotórealisztikus tiltólista aktív" />
           </div>
         </div>
       </details>
@@ -399,7 +410,6 @@
   const STORE = "items";
   const $ = id => document.getElementById(id);
 
-  // Elements
   const serverUrl = $("serverUrl"), srvDot = $("srvDot");
   const fileInput = $("fileInput"), dropzone = $("dropzone"), editorWrap = $("editorWrap");
   const viewport = $("viewport"), stage = $("stage"), previewImg = $("previewImg");
@@ -409,20 +419,20 @@
   const opacityRange = $("opacityRange"), opacityVal = $("opacityVal");
   const skinSwatch = $("skinSwatch"), btnClearSkin = $("btnClearSkin");
   const promptInput = $("promptInput"), autoTranslate = $("autoTranslate"), enPreview = $("enPreview");
+  const ratioWrap = $("ratioWrap"), ratioSelect = $("ratioSelect");
   const strengthRange = $("strengthRange"), strengthVal = $("strengthVal");
   const statusBox = $("statusBox"), btnRun = $("btnRun"), btnAbort = $("btnAbort");
   const resultCard = $("resultCard"), resultImg = $("resultImg"), resultInfo = $("resultInfo");
   const cmpBefore = $("cmpBefore"), cmpAfter = $("cmpAfter"), cmpAfterWrap = $("cmpAfterWrap"), cmpLine = $("cmpLine"), cmpSlider = $("cmpSlider");
   const retouchCanvas = $("retouchCanvas"), rctx = retouchCanvas.getContext("2d");
+  const autoBtns = [$("btnAutoAll"), $("btnAutoUpper"), $("btnAutoLower")];
 
-  // Offscreen image canvas for pixel sampling & uploading
   const imgCanvas = document.createElement("canvas");
   const ictx = imgCanvas.getContext("2d", { willReadFrequently: true });
 
-  // State
   let currentBlob = null, currentDataUrl = null;
   let lastResultDataUrl = null, lastSeed = "";
-  let tool = "brush"; // brush | eraser | pan | pipette
+  let tool = "brush";
   let zoom = 1, panX = 0, panY = 0;
   let imgW = 0, imgH = 0;
   let isDown = false, lastPt = null, panStart = null;
@@ -431,22 +441,17 @@
   let abortCtrl = null, timerId = null;
   let retouchDirty = false, retouchDrawing = false;
 
-  // --- Server URL helpers ---
   function normalizeBase(raw) {
     let u = (raw || "").trim().replace(/\/+$/, "");
     if (!u) return "";
-    if (u.endsWith("/api/edit")) u = u.slice(0, -9);
-    if (u.endsWith("/api/translate")) u = u.slice(0, -14);
+    for (const suf of ["/api/edit", "/api/translate", "/api/automask"]) {
+      if (u.endsWith(suf)) u = u.slice(0, -suf.length);
+    }
     return u;
   }
-  function getEditUrl() {
-    const b = normalizeBase(serverUrl.value);
-    return b ? b + "/api/edit" : "";
-  }
-  function getTranslateUrl() {
-    const b = normalizeBase(serverUrl.value);
-    return b ? b + "/api/translate" : "";
-  }
+  const getEditUrl = () => { const b = normalizeBase(serverUrl.value); return b ? b + "/api/edit" : ""; };
+  const getTranslateUrl = () => { const b = normalizeBase(serverUrl.value); return b ? b + "/api/translate" : ""; };
+  const getAutoMaskUrl = () => { const b = normalizeBase(serverUrl.value); return b ? b + "/api/automask" : ""; };
 
   serverUrl.value = localStorage.getItem(URL_KEY) || "";
   serverUrl.addEventListener("change", () => localStorage.setItem(URL_KEY, serverUrl.value.trim()));
@@ -459,7 +464,7 @@
 
   async function testServer() {
     const url = getEditUrl();
-    if (!url) return setBox(statusBox, "Illeszd be felül a Colab / Kaggle trycloudflare.com linket!", "err");
+    if (!url) return setBox(statusBox, "Illeszd be felül a Colab trycloudflare.com linket!", "err");
     localStorage.setItem(URL_KEY, serverUrl.value.trim());
     srvDot.className = "dot warn";
     setBox(statusBox, "Kapcsolódás ellenőrzése...", "warn");
@@ -468,14 +473,14 @@
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json().catch(() => ({}));
       srvDot.className = "dot ok";
-      setBox(statusBox, `Szerver kész (${j.engine || "OK"} – ${j.model || url})`, "ok");
+      setBox(statusBox, `Szerver kész (${j.engine || "OK"})`, "ok");
     } catch (e) {
       srvDot.className = "dot err";
       setBox(statusBox, "A szerver nem érhető el: " + e.message, "err");
     }
   }
 
-  // --- File loading & Drag-Drop ---
+  // --- Kép betöltése ---
   dropzone.addEventListener("click", () => fileInput.click());
   $("btnChangeImg").addEventListener("click", () => fileInput.click());
   $("btnRemoveImg").addEventListener("click", clearImage);
@@ -496,7 +501,7 @@
 
   function readFile(f) {
     const r = new FileReader();
-    r.onload = () => loadFromDataUrl(r.result, f.name);
+    r.onload = () => loadFromDataUrl(r.result);
     r.readAsDataURL(f);
   }
 
@@ -509,7 +514,7 @@
     return new Blob([arr], { type: mime });
   }
 
-  function loadFromDataUrl(dataUrl, name) {
+  function loadFromDataUrl(dataUrl) {
     currentDataUrl = dataUrl;
     currentBlob = null;
     previewImg.onload = () => {
@@ -553,6 +558,76 @@
     updateMaskUI();
   }
 
+  // --- 1 kattintásos AI Auto-Maszk ---
+  $("btnAutoAll").addEventListener("click", () => runAutoMask("all", "Teljes ruha"));
+  $("btnAutoUpper").addEventListener("click", () => runAutoMask("upper", "Felső"));
+  $("btnAutoLower").addEventListener("click", () => runAutoMask("lower", "Alsó"));
+
+  async function runAutoMask(part, label) {
+    const url = getAutoMaskUrl();
+    if (!url) return setBox(statusBox, "Előbb illeszd be felül a Colab linket!", "err");
+    if (!currentBlob) return setBox(statusBox, "Előbb tölts fel egy fotót!", "err");
+    localStorage.setItem(URL_KEY, serverUrl.value.trim());
+
+    autoBtns.forEach(b => b.disabled = true);
+    setBox(statusBox, `AI kijelölés (${label}) folyamatban...`, "warn");
+    try {
+      const fd = new FormData();
+      fd.append("file", currentBlob, "input.jpg");
+      fd.append("part", part);
+
+      const res = await fetch(url, { method: "POST", body: fd });
+      if (!res.ok) {
+        let msg = "HTTP " + res.status;
+        try { const j = await res.json(); msg = j.error || msg; } catch {}
+        throw new Error(msg);
+      }
+
+      const found = res.headers.get("X-Mask-Found") !== "0";
+      const autoSkin = res.headers.get("X-Skin-Hex") || "";
+      const blob = await res.blob();
+      const objUrl = URL.createObjectURL(blob);
+
+      await new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => {
+          pushUndo();
+          const off = document.createElement("canvas");
+          off.width = maskCanvas.width; off.height = maskCanvas.height;
+          const octx = off.getContext("2d");
+          octx.drawImage(im, 0, 0, off.width, off.height);
+          const src = octx.getImageData(0, 0, off.width, off.height).data;
+          const dst = mctx.createImageData(off.width, off.height);
+          for (let i = 0; i < src.length; i += 4) {
+            if (src[i] > 127) {
+              dst.data[i] = 255; dst.data[i+1] = 45; dst.data[i+2] = 32; dst.data[i+3] = 255;
+            }
+          }
+          mctx.putImageData(dst, 0, 0);
+          URL.revokeObjectURL(objUrl);
+          resolve();
+        };
+        im.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error("Maszk feldolgozási hiba")); };
+        im.src = objUrl;
+      });
+
+      hasMask = checkHasPixels();
+      if (autoSkin) setSkinColor(autoSkin);
+      updateMaskUI();
+      srvDot.className = "dot ok";
+
+      if (found && hasMask) {
+        setBox(statusBox, `${label} kijelölve${autoSkin ? " • Bőrszín beállítva (" + autoSkin + ")" : ""}. Indíthatod a generálást!`, "ok");
+      } else {
+        setBox(statusBox, `Nem talált ruhát (${label}) — próbáld a Teljes ruha gombot vagy az ecsetet.`, "warn");
+      }
+    } catch (e) {
+      setBox(statusBox, "Auto-maszk hiba: " + e.message, "err");
+    } finally {
+      autoBtns.forEach(b => b.disabled = false);
+    }
+  }
+
   // --- Zoom & Pan ---
   function applyTransform() {
     stage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
@@ -589,7 +664,7 @@
     zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
   }, { passive: false });
 
-  // --- Tools ---
+  // --- Eszközök ---
   function setTool(t) {
     tool = t;
     viewport.className = "viewport tool-" + t;
@@ -623,6 +698,7 @@
   });
 
   function updateMaskUI() {
+    ratioWrap.classList.toggle("hidden", Boolean(currentBlob));
     if (hasMask) {
       maskBadge.textContent = "Maszk aktív";
       maskBadge.className = "badge danger";
@@ -632,7 +708,7 @@
       maskBadge.textContent = "Nincs maszk";
       maskBadge.className = "badge";
       $("modeBadge").textContent = currentBlob ? "Teljes kép (img2img)" : "Új kép (txt2img)";
-      if (!userSetStrength) { strengthRange.value = "0.65"; strengthVal.textContent = "0.65"; }
+      if (!userSetStrength) { strengthRange.value = currentBlob ? "0.65" : "1.00"; strengthVal.textContent = currentBlob ? "0.65" : "1.00"; }
     }
   }
 
@@ -758,7 +834,7 @@
     return dataUrlToBlob(off.toDataURL("image/png"));
   }
 
-  // --- Prompt chips & Translate preview ---
+  // --- Prompt & Fordítás ---
   document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
     promptInput.value = c.dataset.p;
   }));
@@ -782,13 +858,13 @@
     }
   });
 
-  // --- Run Generation ---
+  // --- Generálás ---
   btnRun.addEventListener("click", runGen);
   btnAbort.addEventListener("click", () => { if (abortCtrl) abortCtrl.abort(); });
 
   async function runGen() {
     const url = getEditUrl();
-    if (!url) return setBox(statusBox, "Előbb illeszd be felül a Colab / Kaggle linket!", "err");
+    if (!url) return setBox(statusBox, "Előbb illeszd be felül a Colab linket!", "err");
     const prompt = promptInput.value.trim();
     if (!prompt) return setBox(statusBox, "Írd le magyarul (vagy angolul), mit készítsen!", "err");
     localStorage.setItem(URL_KEY, serverUrl.value.trim());
@@ -797,10 +873,11 @@
     fd.append("prompt", prompt);
     fd.append("auto_translate", autoTranslate.checked ? "true" : "false");
     fd.append("strength", strengthRange.value);
-    fd.append("steps", $("stepsInput").value || "28");
+    fd.append("steps", $("stepsInput").value || "26");
     fd.append("cfg", $("cfgInput").value || "5.5");
     fd.append("expand", $("expandInput").value || "8");
     fd.append("feather", $("featherInput").value || "14");
+    fd.append("ratio", ratioSelect.value || "3:4");
     if ($("seedInput").value.trim()) fd.append("seed", $("seedInput").value.trim());
     if ($("negInput").value.trim()) fd.append("negative", $("negInput").value.trim());
     if (skinHex) fd.append("skin_hex", skinHex);
@@ -853,7 +930,7 @@
     }
   }
 
-  // --- Result, Compare & Retouch ---
+  // --- Eredmény, Előtte/Utána, Visszafestés ---
   function showResult(dataUrl, elapsed, seed) {
     lastResultDataUrl = dataUrl;
     retouchDirty = false;
@@ -868,7 +945,6 @@
     $("viewRetouch").classList.toggle("hidden", !hasOrig);
     setResultView("result");
 
-    // Prepare retouch canvas
     if (hasOrig) {
       const tmp = new Image();
       tmp.onload = () => {
@@ -950,7 +1026,7 @@
   $("btnUseAsInput").addEventListener("click", () => {
     const url = retouchDirty ? retouchCanvas.toDataURL("image/jpeg", 0.95) : lastResultDataUrl;
     if (!url) return;
-    loadFromDataUrl(url, "szerkesztett.jpg");
+    loadFromDataUrl(url);
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
@@ -960,7 +1036,7 @@
     setBox(statusBox, `Seed rögzítve: ${lastSeed}`, "ok");
   });
 
-  // --- Gallery (IndexedDB) ---
+  // --- Galéria ---
   function openDb() {
     return new Promise((res, rej) => {
       const req = indexedDB.open(DB_NAME, 1);
@@ -1002,7 +1078,7 @@
 
     grid.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => {
       const it = items.find(x => x.id === Number(el.dataset.open));
-      if (it) loadFromDataUrl(it.dataUrl, "galeriabol.jpg");
+      if (it) loadFromDataUrl(it.dataUrl);
     }));
     grid.querySelectorAll("[data-dl]").forEach(el => el.addEventListener("click", () => {
       const it = items.find(x => x.id === Number(el.dataset.dl));
