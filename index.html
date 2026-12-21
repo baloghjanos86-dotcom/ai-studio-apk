@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="theme-color" content="#0b0b0d" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>AI Fotóstúdió HD Pro</title>
+<title>AI Fotóstúdió – Maszkmentes Ügynök</title>
 <style>
   :root {
     --bg: #0b0b0d;
@@ -19,7 +19,6 @@
     --ok: #34c759;
     --warn: #ffb020;
     --danger: #ff453a;
-    --blue: #5aa9ff;
     --radius: 12px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -34,7 +33,7 @@
     padding: 10px 14px;
   }
   .head-inner {
-    max-width: 1380px; margin: 0 auto;
+    max-width: 1320px; margin: 0 auto;
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   }
   .brand { font-weight: 800; font-size: 14px; letter-spacing: 0.7px; white-space: nowrap; }
@@ -47,10 +46,10 @@
   input[type="text"], input[type="url"], input[type="number"], select, textarea {
     width: 100%; background: var(--surface-2); color: var(--text);
     border: 1px solid var(--border); border-radius: 9px;
-    padding: 8px 11px; font-size: 13px; font-family: inherit; outline: none;
+    padding: 9px 11px; font-size: 13px; font-family: inherit; outline: none;
   }
   input:focus, select:focus, textarea:focus { border-color: #6c6c80; }
-  textarea { resize: vertical; min-height: 76px; }
+  textarea { resize: vertical; min-height: 86px; font-size: 14px; }
 
   button {
     border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
@@ -61,17 +60,14 @@
   button:hover { border-color: #4a4a5a; }
   button:active { opacity: 0.82; }
   button:disabled { opacity: 0.45; cursor: not-allowed; }
-  .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); padding: 11px 16px; font-size: 14px; font-weight: 700; }
-  .btn-auto { background: rgba(52,199,89,0.14); border-color: rgba(52,199,89,0.5); color: #8ff0a4; }
-  .btn-bg { background: rgba(90,169,255,0.14); border-color: rgba(90,169,255,0.5); color: #9ecbff; }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); padding: 12px 16px; font-size: 14px; font-weight: 700; }
   .btn-danger { background: rgba(255,69,58,0.14); border-color: rgba(255,69,58,0.5); color: #ff8e88; }
   .btn-active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-  .btn-mask-on { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; }
 
-  .wrap { max-width: 1380px; margin: 0 auto; padding: 14px; display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 14px; display: grid; grid-template-columns: 1fr; gap: 14px; }
   @media (min-width: 960px) {
-    .wrap { grid-template-columns: minmax(0, 1.32fr) minmax(360px, 0.92fr); align-items: start; }
+    .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr); align-items: start; }
   }
   .col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -83,33 +79,18 @@
   .label { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; color: var(--muted); }
   .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); }
   .badge.ok { color: var(--ok); border-color: rgba(52,199,89,0.45); }
-  .badge.danger { color: #ff8e88; border-color: rgba(255,69,58,0.45); }
-  .badge.blue { color: #9ecbff; border-color: rgba(90,169,255,0.45); }
 
   .dropzone {
-    border: 1px dashed #3d3d4d; border-radius: 10px; padding: 36px 16px;
+    border: 1px dashed #3d3d4d; border-radius: 10px; padding: 44px 16px;
     text-align: center; color: var(--muted); background: var(--surface-2); cursor: pointer;
   }
   .dropzone.drag { border-color: var(--accent); color: var(--text); }
 
-  .viewport {
-    position: relative; width: 100%; height: min(56vh, 520px);
+  .photo-preview {
+    width: 100%; max-height: 520px; object-fit: contain; display: block;
     background: #060608; border: 1px solid var(--border); border-radius: 10px;
-    overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
   }
-  .stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform; }
-  .stage img { display: block; pointer-events: none; user-select: none; }
-  #maskCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .viewport.tool-brush, .viewport.tool-eraser { cursor: crosshair; }
-  .viewport.tool-pan { cursor: grab; }
-  .viewport.tool-pan:active { cursor: grabbing; }
-  .viewport.tool-pipette { cursor: copy; }
 
-  .auto-bar {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    margin-top: 10px; padding: 9px 10px; border-radius: 9px;
-    background: var(--surface-2); border: 1px solid var(--border);
-  }
   .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
   .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row-grow > * { flex: 1; }
@@ -117,11 +98,6 @@
   .slider-row { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 8px; }
   .slider-row input[type="range"] { flex: 1; accent-color: var(--accent); }
   .slider-val { min-width: 46px; text-align: right; color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-  .swatch {
-    width: 15px; height: 15px; border-radius: 4px; border: 1px solid #666;
-    display: inline-block; vertical-align: middle; background: transparent;
-  }
 
   .chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
@@ -156,6 +132,14 @@
   .adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
   .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
 
+  .plan-box {
+    margin-top: 10px; padding: 9px 11px; border-radius: 9px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); display: none;
+  }
+  .plan-box.show { display: block; }
+  .plan-title { color: var(--ok); font-weight: 700; margin-bottom: 3px; }
+
   .prog-wrap { margin-top: 10px; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; display: none; }
   .prog-wrap.show { display: block; }
   .prog-fill { height: 100%; width: 0%; background: var(--ok); transition: width 0.35s ease; }
@@ -165,8 +149,6 @@
   .status.warn { background: rgba(255,176,32,0.1); border: 1px solid rgba(255,176,32,0.45); color: #ffd07a; }
   .status.err { background: rgba(255,69,58,0.12); border: 1px solid rgba(255,69,58,0.5); color: #ff9a95; }
   .status.ok { background: rgba(52,199,89,0.12); border: 1px solid rgba(52,199,89,0.45); color: #85e89d; }
-  .en-preview { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 12px; color: var(--muted); display: none; }
-  .en-preview.show { display: block; }
 
   .var-strip { display: flex; gap: 8px; margin-bottom: 10px; overflow-x: auto; padding-bottom: 2px; }
   .var-thumb {
@@ -204,92 +186,41 @@
 
 <header>
   <div class="head-inner">
-    <div class="brand">AI FOTÓSTÚDIÓ HD PRO</div>
+    <div class="brand">AI FOTÓSTÚDIÓ • MASZKMENTES V3</div>
     <div class="server-bar">
-      <span id="srvDot" class="dot" title="Szerver állapot"></span>
+      <span id="srvDot" class="dot"></span>
       <input id="serverUrl" type="url" placeholder="Illeszd be a Colab linket (pl. https://....trycloudflare.com)" />
       <button id="btnTestSrv" class="btn-sm" type="button">Teszt</button>
-      <button id="btnLocalSrv" class="btn-sm" type="button">Termux</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- BAL OSZLOP -->
+  <!-- BAL OSZLOP: FOTÓ + EREDMÉNY -->
   <div class="col">
     <section class="card">
       <div class="card-head">
-        <span class="label">1. Kép és kijelölés</span>
-        <div class="row">
-          <span id="imgMeta" class="badge">Nincs kép</span>
-          <span id="maskBadge" class="badge">Nincs maszk</span>
-        </div>
+        <span class="label">1. Kiinduló fotó (maszkolás nélkül)</span>
+        <span id="imgMeta" class="badge">Új kép mód (nincs fotó)</span>
       </div>
 
       <input id="fileInput" type="file" accept="image/*" class="hidden" />
 
       <div id="dropzone" class="dropzone">
         <strong>Kattints vagy húzz ide egy fotót</strong><br />
-        <span class="muted">Szerkesztéshez, háttércseréhez vagy régi kép feljavításához – vagy hagyd üresen teljesen új HD képhez</span>
+        <span class="muted">Nem kell maszkolnod – csak írd le jobb oldalon magyarul, mit csináljon vele. Üresen hagyva teljesen új HD képet készít.</span>
       </div>
 
-      <div id="editorWrap" class="hidden">
-        <div id="viewport" class="viewport tool-brush">
-          <div id="stage" class="stage">
-            <img id="previewImg" alt="Feltöltött fotó" />
-            <canvas id="maskCanvas"></canvas>
-          </div>
-        </div>
-
-        <!-- 1 kattintásos AI kijelölés + Fotó feljavítás mód -->
-        <div class="auto-bar">
-          <span class="label" style="margin-right:2px;">1 kattintás:</span>
-          <button id="btnAutoAll" class="btn-sm btn-auto" type="button">Teljes ruha</button>
-          <button id="btnAutoUpper" class="btn-sm btn-auto" type="button">Felső</button>
-          <button id="btnAutoLower" class="btn-sm btn-auto" type="button">Alsó</button>
-          <button id="btnAutoBg" class="btn-sm btn-bg" type="button">Háttér</button>
-          <span style="flex:1"></span>
-          <button id="btnRestoreMode" class="btn-sm" type="button" title="Régi vagy homályos fotó HD élesítése változtatás nélkül">Fotó feljavítás</button>
-        </div>
-
-        <!-- Kézi finomító eszközsor -->
+      <div id="previewWrap" class="hidden">
+        <img id="previewImg" class="photo-preview" alt="Feltöltött fotó" />
         <div class="toolbar">
-          <button id="toolBrush" class="btn-sm btn-mask-on" type="button">Ecset</button>
-          <button id="toolEraser" class="btn-sm" type="button">Radír</button>
-          <button id="toolPan" class="btn-sm" type="button">Mozgatás</button>
-          <button id="toolPipette" class="btn-sm" type="button">
-            <span id="skinSwatch" class="swatch"></span> Bőrszín
-          </button>
-          <button id="btnClearSkin" class="btn-sm hidden" type="button">Auto szín</button>
-          <span style="flex:1"></span>
-          <button id="btnZoomOut" class="btn-sm" type="button">−</button>
-          <button id="btnZoomReset" class="btn-sm" type="button">Illeszt</button>
-          <button id="btnZoomIn" class="btn-sm" type="button">+</button>
-        </div>
-
-        <div class="slider-row">
-          <span>Ecsetméret</span>
-          <input id="brushRange" type="range" min="6" max="110" value="32" />
-          <span id="brushVal" class="slider-val">32 px</span>
-        </div>
-
-        <div class="slider-row">
-          <span>Maszk láthatóság</span>
-          <input id="opacityRange" type="range" min="15" max="90" value="55" />
-          <span id="opacityVal" class="slider-val">55%</span>
-        </div>
-
-        <div class="toolbar">
-          <button id="btnUndo" class="btn-sm" type="button">Vissza</button>
-          <button id="btnClearMask" class="btn-sm btn-danger" type="button">Maszk törlése</button>
-          <span style="flex:1"></span>
+          <span class="muted" style="flex:1;">Az AI-ügynök automatikusan felismeri és kijelöli a kért részt.</span>
           <button id="btnChangeImg" class="btn-sm" type="button">Másik kép</button>
           <button id="btnRemoveImg" class="btn-sm btn-danger" type="button">Kép törlése</button>
         </div>
       </div>
     </section>
 
-    <!-- EREDMÉNY KÁRTYA -->
     <section id="resultCard" class="card hidden">
       <div class="card-head">
         <span class="label">3. Elkészült HD eredmény</span>
@@ -301,6 +232,7 @@
       <div class="toolbar" style="margin-top:0; margin-bottom:10px;">
         <button id="viewResult" class="btn-sm btn-active" type="button">Eredmény</button>
         <button id="viewCompare" class="btn-sm" type="button">Előtte / Utána</button>
+        <button id="viewMask" class="btn-sm hidden" type="button">AI mit látott?</button>
         <button id="viewRetouch" class="btn-sm" type="button">Eredeti visszafestése</button>
       </div>
 
@@ -323,6 +255,15 @@
         </div>
       </div>
 
+      <div id="boxMask" class="hidden">
+        <div class="compare-box">
+          <img id="debugMaskImg" alt="AI automatikus kijelölése" />
+        </div>
+        <div class="muted" style="margin-top:6px;">
+          Ezt a területet jelölte ki magától a láthatatlan AI-ügynök. Ha túl szűk vagy túl tág, a <em>Haladó</em> résznél állíthatod a maszk érzékenységét.
+        </div>
+      </div>
+
       <div id="boxRetouch" class="hidden">
         <div class="compare-box">
           <canvas id="retouchCanvas"></canvas>
@@ -333,7 +274,7 @@
           <span id="retouchVal" class="slider-val">30 px</span>
         </div>
         <div class="muted" style="margin-top:4px;">
-          Húzd végig ott, ahol vissza szeretnéd hozni az eredeti fotó részleteit (pl. ujjak, haj, háttér).
+          Ha bármelyik részleten (pl. ujj vagy haj) vissza akarod hozni az eredeti fotót, húzd végig rajta az ecsetet.
         </div>
       </div>
 
@@ -345,28 +286,34 @@
     </section>
   </div>
 
-  <!-- JOBB OSZLOP -->
+  <!-- JOBB OSZLOP: MAGYAR UTASÍTÁS + VEZÉRLÉS -->
   <div class="col">
     <section class="card">
       <div class="card-head">
-        <span class="label">2. Magyar leírás és beállítások</span>
-        <span id="modeBadge" class="badge">Új kép (txt2img)</span>
+        <span class="label">2. Mit csináljon az AI? (magyarul)</span>
+        <button id="btnPreviewPlan" class="btn-sm" type="button">Terv ellenőrzése</button>
       </div>
 
-      <textarea id="promptInput" placeholder="Írd le természetes magyarul, mit szeretnél látni – az okos AI-fordító magától megírja belőle a profi angol fotós parancsot."></textarea>
+      <textarea id="promptInput" placeholder="Írd be simán magyarul, pl.:&#10;• Ne legyen rajta ruha&#10;• Vedd le a felsőjét&#10;• Cseréld le a hátteret naplementés tengerpartra&#10;• Legyen rajta piros bikini&#10;• Tüntesd el a napszemüvegét"></textarea>
 
       <div class="chips">
-        <button type="button" class="chip" data-p="teljesen meztelen felsőtest, természetes mellek, valódi bőrtónus pórusokkal, ruha és pánt nélkül, természetes fények">Meztelen (felső)</button>
-        <button type="button" class="chip" data-p="teljesen meztelen, természetes mellek és punci, valódi természetes bőr az arccal és karral egyező színben, valós árnyékok">Teljesen meztelen</button>
-        <button type="button" class="chip" data-p="naplementés tengerpart, lágy meleg fények, homokos part és enyhén elmosódott tenger a háttérben">Tengerpart (háttér)</button>
-        <button type="button" class="chip" data-p="elegáns sötét hotelszoba meleg hangulatvilágítással, elmosódott háttér, éles fotó">Hotelszoba (háttér)</button>
-        <button type="button" class="chip" data-p="piros bikini, valósághű anyag és varrás, természetes nyári fények">Piros bikini</button>
+        <button type="button" class="chip" data-p="ne legyen rajta ruha">Ne legyen rajta ruha</button>
+        <button type="button" class="chip" data-p="vedd le a felsőjét, legyen félmeztelen">Vedd le a felsőjét</button>
+        <button type="button" class="chip" data-p="cseréld le a hátteret naplementés tengerpartra">Háttér: tengerpart</button>
+        <button type="button" class="chip" data-p="cseréld le a hátteret elegáns sötét hotelszobára meleg fényekkel">Háttér: hotelszoba</button>
+        <button type="button" class="chip" data-p="legyen rajta piros bikini">Piros bikini</button>
+        <button type="button" class="chip" data-p="tüntesd el a napszemüvegét">Napszemüveg le</button>
+        <button type="button" class="chip" data-p="javítsd fel a fotót éles HD minőségre">Fotó HD feljavítása</button>
       </div>
 
-      <!-- Fotóstílus gyorskapcsolók -->
+      <div id="planBox" class="plan-box">
+        <div id="planTitle" class="plan-title"></div>
+        <div id="planDetail"></div>
+      </div>
+
       <div class="field" style="margin-top:10px;">
         <label>Fotóstílus</label>
-        <div id="styleRow" class="chips" style="padding-top:2px;">
+        <div class="chips" style="padding-top:2px;">
           <button type="button" class="chip style-btn active" data-style="raw">Nyers fotó</button>
           <button type="button" class="chip style-btn" data-style="phone">Telefonfotó</button>
           <button type="button" class="chip style-btn" data-style="studio">Stúdióportré</button>
@@ -384,9 +331,9 @@
           <img id="faceThumb" class="face-thumb hidden" alt="Arc referencia" />
           <div style="flex:1; min-width:0;">
             <div style="font-size:12px; font-weight:700;">Arc-referencia (FaceID – opcionális)</div>
-            <div id="faceInfo" class="muted">Tölts fel egy tiszta arcfotót, ha új képen is ugyanazt az arcot akarod látni.</div>
+            <div id="faceInfo" class="muted">Teljesen új képeknél feltölthetsz egy arcfotót, hogy ugyanazt az arcot kapd.</div>
           </div>
-          <button id="btnPickFace" class="btn-sm" type="button">Arc választása</button>
+          <button id="btnPickFace" class="btn-sm" type="button">Arc</button>
           <button id="btnClearFace" class="btn-sm btn-danger hidden" type="button">×</button>
         </div>
         <div id="faceScaleWrap" class="slider-row hidden">
@@ -396,7 +343,6 @@
         </div>
       </div>
 
-      <!-- Képarány + Variációk -->
       <div class="two-col">
         <div id="ratioWrap" class="field">
           <label>Képarány (új képnél)</label>
@@ -419,44 +365,20 @@
         </div>
       </div>
 
-      <!-- Minőségjavító kapcsolók -->
       <div class="checks-box">
         <div class="check-row">
-          <label>
-            <input id="autoTranslate" type="checkbox" checked />
-            <span>Okos magyar AI-fordító (szleng + fotós)</span>
-          </label>
-          <button id="btnPreviewTr" class="btn-sm" type="button">Előnézet</button>
+          <label><input id="chkFaceFix" type="checkbox" checked /><span>Automatikus arcjavítás (ADetailer)</span></label>
         </div>
         <div class="check-row">
-          <label>
-            <input id="chkFaceFix" type="checkbox" checked />
-            <span>Automatikus arcjavítás (ADetailer)</span>
-          </label>
+          <label><input id="chkHires" type="checkbox" /><span>HD 1.5× élesítés (Hires Fix, +20 mp)</span></label>
         </div>
         <div class="check-row">
-          <label>
-            <input id="chkHires" type="checkbox" />
-            <span>HD 1.5× élesítés (Hires Fix, +20 mp)</span>
-          </label>
+          <label><input id="chkGrain" type="checkbox" checked /><span>Szemcsézettség-illesztés (valósághű összeolvadás)</span></label>
         </div>
-        <div class="check-row">
-          <label>
-            <input id="chkGrain" type="checkbox" checked />
-            <span>Szemcsézettség-illesztés (szerkesztésnél)</span>
-          </label>
-        </div>
-      </div>
-      <div id="enPreview" class="en-preview"></div>
-
-      <div class="slider-row" style="margin-top:10px;">
-        <span>Átalakítás erőssége</span>
-        <input id="strengthRange" type="range" min="0.20" max="1.00" step="0.02" value="0.98" />
-        <span id="strengthVal" class="slider-val">0.98</span>
       </div>
 
       <details>
-        <summary>Haladó beállítások (Steps, CFG, Maszk, Seed)</summary>
+        <summary>Haladó finomhangolás (opcionális)</summary>
         <div class="adv-grid">
           <div class="field">
             <label>Lépésszám (Steps: 18–40)</label>
@@ -467,26 +389,34 @@
             <input id="cfgInput" type="number" min="1" max="12" step="0.5" value="5.5" />
           </div>
           <div class="field">
-            <label>Maszk tágítás (px)</label>
-            <input id="expandInput" type="number" min="0" max="40" value="12" />
+            <label>Auto-maszk tágítás (px)</label>
+            <input id="expandInput" type="number" min="0" max="36" value="12" />
           </div>
           <div class="field">
             <label>Szél elmosás / Feather (px)</label>
-            <input id="featherInput" type="number" min="0" max="40" value="16" />
+            <input id="featherInput" type="number" min="2" max="36" value="16" />
+          </div>
+          <div class="field">
+            <label>CLIPSeg érzékenység (0.20–0.60)</label>
+            <input id="clipThreshInput" type="number" min="0.15" max="0.75" step="0.05" value="0.35" />
+          </div>
+          <div class="field">
+            <label>Erősség felülírás (üres = Auto)</label>
+            <input id="strengthOverride" type="text" placeholder="Automatikus" />
           </div>
           <div class="field" style="grid-column: 1 / -1;">
-            <label>Seed (hagyd üresen véletlenhez)</label>
+            <label>Seed (üres = véletlen)</label>
             <input id="seedInput" type="text" placeholder="pl. 123456789" />
           </div>
           <div class="field" style="grid-column: 1 / -1;">
             <label>Egyéni negatív prompt (opcionális, angolul)</label>
-            <input id="negInput" type="text" placeholder="Üresen hagyva automatikus fotórealisztikus tiltólista aktív" />
+            <input id="negInput" type="text" placeholder="Automatikus fotórealisztikus tiltólista aktív" />
           </div>
         </div>
       </details>
 
       <div class="row row-grow" style="margin-top:14px;">
-        <button id="btnRun" class="btn-primary" type="button">HD Generálás indítása</button>
+        <button id="btnRun" class="btn-primary" type="button">Végrehajtás (AI Ügynök)</button>
         <button id="btnAbort" class="btn-danger hidden" type="button" style="flex:0 0 auto;">Megszakítás</button>
       </div>
 
@@ -513,45 +443,28 @@
   const $ = id => document.getElementById(id);
 
   const serverUrl = $("serverUrl"), srvDot = $("srvDot");
-  const fileInput = $("fileInput"), dropzone = $("dropzone"), editorWrap = $("editorWrap");
-  const viewport = $("viewport"), stage = $("stage"), previewImg = $("previewImg");
-  const maskCanvas = $("maskCanvas"), mctx = maskCanvas.getContext("2d", { willReadFrequently: true });
-  const imgMeta = $("imgMeta"), maskBadge = $("maskBadge"), modeBadge = $("modeBadge");
-  const brushRange = $("brushRange"), brushVal = $("brushVal");
-  const opacityRange = $("opacityRange"), opacityVal = $("opacityVal");
-  const skinSwatch = $("skinSwatch"), btnClearSkin = $("btnClearSkin");
-  const promptInput = $("promptInput"), autoTranslate = $("autoTranslate"), enPreview = $("enPreview");
-  const ratioWrap = $("ratioWrap"), ratioSelect = $("ratioSelect"), varSelect = $("varSelect");
-  const strengthRange = $("strengthRange"), strengthVal = $("strengthVal");
-  const progWrap = $("progWrap"), progFill = $("progFill");
-  const statusBox = $("statusBox"), btnRun = $("btnRun"), btnAbort = $("btnAbort");
+  const fileInput = $("fileInput"), dropzone = $("dropzone"), previewWrap = $("previewWrap"), previewImg = $("previewImg");
+  const imgMeta = $("imgMeta"), promptInput = $("promptInput"), ratioWrap = $("ratioWrap");
+  const planBox = $("planBox"), planTitle = $("planTitle"), planDetail = $("planDetail");
+  const progWrap = $("progWrap"), progFill = $("progFill"), statusBox = $("statusBox");
+  const btnRun = $("btnRun"), btnAbort = $("btnAbort");
   const resultCard = $("resultCard"), resultImg = $("resultImg"), resultInfo = $("resultInfo"), varStrip = $("varStrip");
   const cmpBefore = $("cmpBefore"), cmpAfter = $("cmpAfter"), cmpAfterWrap = $("cmpAfterWrap"), cmpLine = $("cmpLine"), cmpSlider = $("cmpSlider");
-  const retouchCanvas = $("retouchCanvas"), rctx = retouchCanvas.getContext("2d");
-  const autoBtns = [$("btnAutoAll"), $("btnAutoUpper"), $("btnAutoLower"), $("btnAutoBg")];
+  const debugMaskImg = $("debugMaskImg"), retouchCanvas = $("retouchCanvas"), rctx = retouchCanvas.getContext("2d");
   const faceFileInput = $("faceFileInput"), faceThumb = $("faceThumb"), faceInfo = $("faceInfo");
   const btnClearFace = $("btnClearFace"), faceScaleWrap = $("faceScaleWrap"), faceScaleRange = $("faceScaleRange"), faceScaleVal = $("faceScaleVal");
 
   const imgCanvas = document.createElement("canvas");
-  const ictx = imgCanvas.getContext("2d", { willReadFrequently: true });
+  const ictx = imgCanvas.getContext("2d");
 
-  let currentBlob = null, currentDataUrl = null;
-  let faceBlob = null;
-  let lastVariations = [], activeVarIdx = 0;
-  let lastResultDataUrl = null, lastSeed = "";
-  let tool = "brush", selectedStyle = "raw";
-  let zoom = 1, panX = 0, panY = 0;
-  let imgW = 0, imgH = 0;
-  let isDown = false, lastPt = null, panStart = null;
-  let hasMask = false, isBgEdit = false, restoreMode = false, userSetStrength = false, skinHex = "";
-  let undoStack = [];
-  let activeJobId = null, cancelRequested = false;
+  let currentBlob = null, currentDataUrl = null, faceBlob = null;
+  let lastVariations = [], activeVarIdx = 0, lastResultDataUrl = null, lastSeed = "";
+  let selectedStyle = "raw", activeJobId = null, cancelRequested = false;
   let retouchDirty = false, retouchDrawing = false;
 
   function normalizeBase(raw) {
     let u = (raw || "").trim().replace(/\/+$/, "");
-    if (!u) return "";
-    for (const suf of ["/api/edit", "/api/translate", "/api/automask", "/api/job/start"]) {
+    for (const suf of ["/api/edit", "/api/plan", "/api/job/start"]) {
       if (u.endsWith(suf)) u = u.slice(0, -suf.length);
     }
     return u;
@@ -560,11 +473,6 @@
 
   serverUrl.value = localStorage.getItem(URL_KEY) || "";
   serverUrl.addEventListener("change", () => localStorage.setItem(URL_KEY, serverUrl.value.trim()));
-  $("btnLocalSrv").addEventListener("click", () => {
-    serverUrl.value = "http://127.0.0.1:8000";
-    localStorage.setItem(URL_KEY, serverUrl.value);
-    testServer();
-  });
   $("btnTestSrv").addEventListener("click", testServer);
 
   async function testServer() {
@@ -574,7 +482,7 @@
     srvDot.className = "dot warn";
     setBox(statusBox, "Kapcsolódás ellenőrzése...", "warn");
     try {
-      const r = await fetch(url, { method: "GET" });
+      const r = await fetch(url);
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json().catch(() => ({}));
       srvDot.className = "dot ok";
@@ -585,7 +493,6 @@
     }
   }
 
-  // --- Stílus gyorskapcsolók ---
   document.querySelectorAll(".style-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".style-btn").forEach(b => b.classList.remove("active"));
@@ -594,34 +501,11 @@
     });
   });
 
-  // --- Arc-referencia (FaceID) ---
-  $("btnPickFace").addEventListener("click", () => faceFileInput.click());
-  faceFileInput.addEventListener("change", () => {
-    const f = faceFileInput.files && faceFileInput.files[0];
-    if (!f) return;
-    faceBlob = f;
-    const r = new FileReader();
-    r.onload = () => {
-      faceThumb.src = r.result;
-      faceThumb.classList.remove("hidden");
-      btnClearFace.classList.remove("hidden");
-      faceScaleWrap.classList.remove("hidden");
-      faceInfo.textContent = "Arc-referencia aktív – a modell ezt az arcot fogja követni.";
-    };
-    r.readAsDataURL(f);
-    faceFileInput.value = "";
-  });
-  btnClearFace.addEventListener("click", () => {
-    faceBlob = null;
-    faceThumb.src = "";
-    faceThumb.classList.add("hidden");
-    btnClearFace.classList.add("hidden");
-    faceScaleWrap.classList.add("hidden");
-    faceInfo.textContent = "Tölts fel egy tiszta arcfotót, ha új képen is ugyanazt az arcot akarod látni.";
-  });
-  faceScaleRange.addEventListener("input", () => faceScaleVal.textContent = Number(faceScaleRange.value).toFixed(2));
+  document.querySelectorAll(".chip:not(.style-btn)").forEach(c => c.addEventListener("click", () => {
+    promptInput.value = c.dataset.p;
+  }));
 
-  // --- Kép betöltése ---
+  // --- Fotó betöltése ---
   dropzone.addEventListener("click", () => fileInput.click());
   $("btnChangeImg").addEventListener("click", () => fileInput.click());
   $("btnRemoveImg").addEventListener("click", clearImage);
@@ -633,7 +517,6 @@
     const f = e.dataTransfer.files && e.dataTransfer.files[0];
     if (f && f.type.startsWith("image/")) readFile(f);
   });
-
   fileInput.addEventListener("change", () => {
     const f = fileInput.files && fileInput.files[0];
     if (f) readFile(f);
@@ -657,7 +540,6 @@
 
   function loadFromDataUrl(dataUrl) {
     currentDataUrl = dataUrl;
-    currentBlob = null;
     previewImg.onload = () => {
       const maxDim = 2048;
       let cw = previewImg.naturalWidth, ch = previewImg.naturalHeight;
@@ -665,452 +547,138 @@
         const s = maxDim / Math.max(cw, ch);
         cw = Math.round(cw * s); ch = Math.round(ch * s);
       }
-      imgW = cw; imgH = ch;
-      previewImg.style.width = cw + "px";
-      previewImg.style.height = ch + "px";
-      maskCanvas.width = cw; maskCanvas.height = ch;
-      mctx.clearRect(0, 0, cw, ch);
-
       imgCanvas.width = cw; imgCanvas.height = ch;
       ictx.drawImage(previewImg, 0, 0, cw, ch);
       currentBlob = dataUrlToBlob(imgCanvas.toDataURL("image/jpeg", 0.94));
-
-      imgMeta.textContent = `${cw}×${ch} px`;
-      undoStack = [];
-      hasMask = false; isBgEdit = false; restoreMode = false; userSetStrength = false;
-      setSkinColor("");
-      updateMaskUI();
-
+      imgMeta.textContent = `${cw}×${ch} px • AI szerkesztés`;
+      imgMeta.className = "badge ok";
       dropzone.classList.add("hidden");
-      editorWrap.classList.remove("hidden");
-      requestAnimationFrame(fitStage);
+      previewWrap.classList.remove("hidden");
+      ratioWrap.classList.add("hidden");
     };
     previewImg.src = dataUrl;
   }
 
   function clearImage() {
     currentBlob = null; currentDataUrl = null;
-    imgW = 0; imgH = 0; hasMask = false; isBgEdit = false; restoreMode = false; undoStack = [];
-    setSkinColor("");
-    editorWrap.classList.add("hidden");
+    previewWrap.classList.add("hidden");
     dropzone.classList.remove("hidden");
-    imgMeta.textContent = "Nincs kép";
-    updateMaskUI();
+    ratioWrap.classList.remove("hidden");
+    imgMeta.textContent = "Új kép mód (nincs fotó)";
+    imgMeta.className = "badge";
   }
 
-  // --- Régi/homályos fotó feljavítás mód ---
-  $("btnRestoreMode").addEventListener("click", () => {
-    restoreMode = !restoreMode;
-    userSetStrength = false;
-    updateMaskUI();
-    if (restoreMode) {
-      setBox(statusBox, "Fotó feljavítás aktív: változtatás nélkül élesíti a képet és az arcot. A leírást akár üresen is hagyhatod!", "ok");
-    }
-  });
-
-  // --- 1 kattintásos AI Auto-Maszk ---
-  $("btnAutoAll").addEventListener("click", () => runAutoMask("all", "Teljes ruha"));
-  $("btnAutoUpper").addEventListener("click", () => runAutoMask("upper", "Felső"));
-  $("btnAutoLower").addEventListener("click", () => runAutoMask("lower", "Alsó"));
-  $("btnAutoBg").addEventListener("click", () => runAutoMask("bg", "Háttér"));
-
-  async function runAutoMask(part, label) {
-    const url = api("/api/automask");
-    if (!url) return setBox(statusBox, "Előbb illeszd be felül a Colab linket!", "err");
-    if (!currentBlob) return setBox(statusBox, "Előbb tölts fel egy fotót!", "err");
-    localStorage.setItem(URL_KEY, serverUrl.value.trim());
-
-    restoreMode = false;
-    autoBtns.forEach(b => b.disabled = true);
-    setBox(statusBox, `AI kijelölés (${label}) folyamatban...`, "warn");
-    try {
-      const fd = new FormData();
-      fd.append("file", currentBlob, "input.jpg");
-      fd.append("part", part);
-
-      const res = await fetch(url, { method: "POST", body: fd });
-      if (!res.ok) {
-        let msg = "HTTP " + res.status;
-        try { const j = await res.json(); msg = j.error || msg; } catch {}
-        throw new Error(msg);
-      }
-
-      const found = res.headers.get("X-Mask-Found") !== "0";
-      const autoSkin = res.headers.get("X-Skin-Hex") || "";
-      const blob = await res.blob();
-      const objUrl = URL.createObjectURL(blob);
-
-      await new Promise((resolve, reject) => {
-        const im = new Image();
-        im.onload = () => {
-          pushUndo();
-          const off = document.createElement("canvas");
-          off.width = maskCanvas.width; off.height = maskCanvas.height;
-          const octx = off.getContext("2d");
-          octx.drawImage(im, 0, 0, off.width, off.height);
-          const src = octx.getImageData(0, 0, off.width, off.height).data;
-          const dst = mctx.createImageData(off.width, off.height);
-          const col = part === "bg" ? [64, 156, 255] : [255, 45, 32];
-          for (let i = 0; i < src.length; i += 4) {
-            if (src[i] > 127) {
-              dst.data[i] = col[0]; dst.data[i+1] = col[1]; dst.data[i+2] = col[2]; dst.data[i+3] = 255;
-            }
-          }
-          mctx.putImageData(dst, 0, 0);
-          URL.revokeObjectURL(objUrl);
-          resolve();
-        };
-        im.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error("Maszk feldolgozási hiba")); };
-        im.src = objUrl;
-      });
-
-      hasMask = checkHasPixels();
-      isBgEdit = (part === "bg");
-      if (isBgEdit) {
-        setSkinColor("");
-        $("expandInput").value = "4";
-        $("featherInput").value = "8";
-      } else {
-        if (autoSkin) setSkinColor(autoSkin);
-        $("expandInput").value = "12";
-        $("featherInput").value = "16";
-      }
-      userSetStrength = false;
-      updateMaskUI();
-      srvDot.className = "dot ok";
-
-      if (found && hasMask) {
-        setBox(statusBox, `${label} kijelölve${autoSkin ? " • Bőrszín: " + autoSkin : ""}. Indíthatod a generálást!`, "ok");
-      } else {
-        setBox(statusBox, `Nem talált területet (${label}) – próbáld a Teljes ruha gombot vagy az ecsetet.`, "warn");
-      }
-    } catch (e) {
-      setBox(statusBox, "Auto-maszk hiba: " + e.message, "err");
-    } finally {
-      autoBtns.forEach(b => b.disabled = false);
-    }
-  }
-
-  // --- Zoom & Pan ---
-  function applyTransform() { stage.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; }
-  function fitStage() {
-    if (!imgW || !imgH) return;
-    const vw = viewport.clientWidth, vh = viewport.clientHeight;
-    zoom = Math.min(vw / imgW, vh / imgH) * 0.96;
-    panX = (vw - imgW * zoom) / 2;
-    panY = (vh - imgH * zoom) / 2;
-    applyTransform();
-  }
-  function zoomBy(factor, cx, cy) {
-    if (!imgW) return;
-    const vw = viewport.clientWidth, vh = viewport.clientHeight;
-    const ox = cx !== undefined ? cx : vw / 2;
-    const oy = cy !== undefined ? cy : vh / 2;
-    const next = Math.max(0.15, Math.min(6, zoom * factor));
-    const ratio = next / zoom;
-    panX = ox - (ox - panX) * ratio;
-    panY = oy - (oy - panY) * ratio;
-    zoom = next;
-    applyTransform();
-  }
-  $("btnZoomIn").addEventListener("click", () => zoomBy(1.3));
-  $("btnZoomOut").addEventListener("click", () => zoomBy(1 / 1.3));
-  $("btnZoomReset").addEventListener("click", fitStage);
-  window.addEventListener("resize", () => { if (imgW) fitStage(); });
-
-  viewport.addEventListener("wheel", e => {
-    if (!imgW) return;
-    e.preventDefault();
-    const r = viewport.getBoundingClientRect();
-    zoomBy(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top);
-  }, { passive: false });
-
-  // --- Eszközök ---
-  function setTool(t) {
-    tool = t;
-    viewport.className = "viewport tool-" + t;
-    $("toolBrush").className = "btn-sm" + (t === "brush" ? " btn-mask-on" : "");
-    $("toolEraser").className = "btn-sm" + (t === "eraser" ? " btn-active" : "");
-    $("toolPan").className = "btn-sm" + (t === "pan" ? " btn-active" : "");
-    $("toolPipette").className = "btn-sm" + (t === "pipette" ? " btn-active" : "");
-  }
-  $("toolBrush").addEventListener("click", () => setTool("brush"));
-  $("toolEraser").addEventListener("click", () => setTool("eraser"));
-  $("toolPan").addEventListener("click", () => setTool("pan"));
-  $("toolPipette").addEventListener("click", () => setTool("pipette"));
-
-  function setSkinColor(hex) {
-    skinHex = hex;
-    skinSwatch.style.background = hex || "transparent";
-    btnClearSkin.classList.toggle("hidden", !hex);
-  }
-  btnClearSkin.addEventListener("click", () => setSkinColor(""));
-
-  brushRange.addEventListener("input", () => brushVal.textContent = brushRange.value + " px");
-  opacityRange.addEventListener("input", () => {
-    opacityVal.textContent = opacityRange.value + "%";
-    maskCanvas.style.opacity = String(Number(opacityRange.value) / 100);
-  });
-  maskCanvas.style.opacity = "0.55";
-
-  strengthRange.addEventListener("input", () => {
-    userSetStrength = true;
-    strengthVal.textContent = Number(strengthRange.value).toFixed(2);
-  });
-
-  function updateMaskUI() {
-    ratioWrap.classList.toggle("hidden", Boolean(currentBlob));
-    $("btnRestoreMode").className = "btn-sm" + (restoreMode ? " btn-active" : "");
-
-    if (restoreMode && currentBlob) {
-      maskBadge.textContent = "Feljavítás mód";
-      maskBadge.className = "badge ok";
-      modeBadge.textContent = "HD Fotó feljavítás";
-      modeBadge.className = "badge ok";
-      if (!userSetStrength) { strengthRange.value = "0.32"; strengthVal.textContent = "0.32"; }
-    } else if (hasMask && currentBlob) {
-      maskBadge.textContent = isBgEdit ? "Háttér kijelölve" : "Maszk aktív";
-      maskBadge.className = isBgEdit ? "badge blue" : "badge danger";
-      modeBadge.textContent = isBgEdit ? "1 kattintásos Háttércsere" : "HD Inpainting (Anti-ghost)";
-      modeBadge.className = isBgEdit ? "badge blue" : "badge danger";
-      if (!userSetStrength) { strengthRange.value = "0.98"; strengthVal.textContent = "0.98"; }
-    } else {
-      maskBadge.textContent = "Nincs maszk";
-      maskBadge.className = "badge";
-      modeBadge.textContent = currentBlob ? "Teljes kép (img2img)" : "Új kép (valódi txt2img)";
-      modeBadge.className = "badge";
-      if (!userSetStrength) { strengthRange.value = currentBlob ? "0.60" : "1.00"; strengthVal.textContent = currentBlob ? "0.60" : "1.00"; }
-    }
-  }
-
-  function pushUndo() {
-    if (!maskCanvas.width) return;
-    undoStack.push(mctx.getImageData(0, 0, maskCanvas.width, maskCanvas.height));
-    if (undoStack.length > 15) undoStack.shift();
-  }
-  function checkHasPixels() {
-    const d = mctx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
-    for (let i = 3; i < d.length; i += 16) if (d[i] > 20) return true;
-    return false;
-  }
-  $("btnUndo").addEventListener("click", () => {
-    if (!undoStack.length) return;
-    mctx.putImageData(undoStack.pop(), 0, 0);
-    hasMask = checkHasPixels();
-    updateMaskUI();
-  });
-  $("btnClearMask").addEventListener("click", () => {
-    if (!maskCanvas.width) return;
-    pushUndo();
-    mctx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-    hasMask = false; isBgEdit = false;
-    updateMaskUI();
-  });
-
-  function canvasCoords(e) {
-    const rect = maskCanvas.getBoundingClientRect();
-    const scaleX = maskCanvas.width / rect.width;
-    const scaleY = maskCanvas.height / rect.height;
-    return {
-      x: (e.clientX - rect.left) * scaleX,
-      y: (e.clientY - rect.top) * scaleY,
-      r: Number(brushRange.value) * scaleX
+  // --- FaceID referencia ---
+  $("btnPickFace").addEventListener("click", () => faceFileInput.click());
+  faceFileInput.addEventListener("change", () => {
+    const f = faceFileInput.files && faceFileInput.files[0];
+    if (!f) return;
+    faceBlob = f;
+    const r = new FileReader();
+    r.onload = () => {
+      faceThumb.src = r.result;
+      faceThumb.classList.remove("hidden");
+      btnClearFace.classList.remove("hidden");
+      faceScaleWrap.classList.remove("hidden");
+      faceInfo.textContent = "Arc-referencia aktív.";
     };
-  }
-
-  function strokeMask(a, b, width) {
-    mctx.save();
-    mctx.globalCompositeOperation = tool === "eraser" ? "destination-out" : "source-over";
-    mctx.strokeStyle = isBgEdit ? "#409cff" : "#ff2d20";
-    mctx.lineCap = "round";
-    mctx.lineJoin = "round";
-    mctx.lineWidth = width;
-    mctx.beginPath();
-    mctx.moveTo(a.x, a.y);
-    mctx.lineTo(b.x, b.y);
-    mctx.stroke();
-    mctx.restore();
-  }
-
-  viewport.addEventListener("pointerdown", e => {
-    if (!imgW) return;
-    e.preventDefault();
-    viewport.setPointerCapture(e.pointerId);
-
-    if (tool === "pan" || e.button === 1) {
-      isDown = true;
-      panStart = { x: e.clientX - panX, y: e.clientY - panY };
-      return;
-    }
-    if (tool === "pipette") {
-      const pt = canvasCoords(e);
-      const px = Math.max(0, Math.min(imgW - 1, Math.floor(pt.x)));
-      const py = Math.max(0, Math.min(imgH - 1, Math.floor(pt.y)));
-      const [r, g, b] = ictx.getImageData(px, py, 1, 1).data;
-      const hex = "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
-      setSkinColor(hex);
-      setBox(statusBox, `Bőrtónus kiválasztva: ${hex}`, "ok");
-      setTool("brush");
-      return;
-    }
-    restoreMode = false;
-    pushUndo();
-    isDown = true;
-    const pt = canvasCoords(e);
-    lastPt = pt;
-    strokeMask(pt, { x: pt.x + 0.1, y: pt.y + 0.1 }, pt.r);
+    r.readAsDataURL(f);
+    faceFileInput.value = "";
   });
-
-  viewport.addEventListener("pointermove", e => {
-    if (!isDown || !imgW) return;
-    e.preventDefault();
-    if (panStart) {
-      panX = e.clientX - panStart.x;
-      panY = e.clientY - panStart.y;
-      applyTransform();
-      return;
-    }
-    const pt = canvasCoords(e);
-    strokeMask(lastPt, pt, pt.r);
-    lastPt = pt;
+  btnClearFace.addEventListener("click", () => {
+    faceBlob = null; faceThumb.src = "";
+    faceThumb.classList.add("hidden"); btnClearFace.classList.add("hidden"); faceScaleWrap.classList.add("hidden");
+    faceInfo.textContent = "Teljesen új képeknél feltölthetsz egy arcfotót, hogy ugyanazt az arcot kapd.";
   });
+  faceScaleRange.addEventListener("input", () => faceScaleVal.textContent = Number(faceScaleRange.value).toFixed(2));
 
-  function endPointer() {
-    if (!isDown) return;
-    isDown = false;
-    if (panStart) { panStart = null; return; }
-    lastPt = null;
-    hasMask = checkHasPixels();
-    updateMaskUI();
-  }
-  viewport.addEventListener("pointerup", endPointer);
-  viewport.addEventListener("pointercancel", endPointer);
-
-  function exportMaskBlob() {
-    if (!hasMask || !maskCanvas.width) return null;
-    const w = maskCanvas.width, h = maskCanvas.height;
-    const src = mctx.getImageData(0, 0, w, h).data;
-    const off = document.createElement("canvas");
-    off.width = w; off.height = h;
-    const octx = off.getContext("2d");
-    const out = octx.createImageData(w, h);
-    let painted = false;
-    for (let i = 0; i < src.length; i += 4) {
-      const on = src[i + 3] > 20;
-      if (on) painted = true;
-      const v = on ? 255 : 0;
-      out.data[i] = v; out.data[i+1] = v; out.data[i+2] = v; out.data[i+3] = 255;
-    }
-    if (!painted) return null;
-    octx.putImageData(out, 0, 0);
-    return dataUrlToBlob(off.toDataURL("image/png"));
-  }
-
-  // --- Prompt & Okos AI Fordítás előnézet ---
-  document.querySelectorAll(".chip:not(.style-btn)").forEach(c => c.addEventListener("click", () => {
-    promptInput.value = c.dataset.p;
-  }));
-
-  $("btnPreviewTr").addEventListener("click", async () => {
-    const url = api("/api/translate");
+  // --- Terv előnézet ---
+  $("btnPreviewPlan").addEventListener("click", async () => {
+    const url = api("/api/plan");
     const txt = promptInput.value.trim();
     if (!url || !txt) return;
-    enPreview.textContent = "Okos magyar AI-fordítás folyamatban...";
-    enPreview.classList.add("show");
+    planBox.classList.add("show");
+    planTitle.textContent = "AI-ügynök gondolkodik...";
+    planDetail.textContent = "";
     try {
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: txt, style: selectedStyle })
+        body: JSON.stringify({ text: txt, style: selectedStyle, has_image: Boolean(currentBlob) })
       });
       const j = await r.json();
-      enPreview.textContent = `[${j.engine || "AI"}] Angolul: ${j.translated || txt}`;
+      if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+      planTitle.textContent = `${j.summary_hu} (${j.engine})`;
+      planDetail.textContent = `Angol parancs: ${j.prompt_en}`;
     } catch (e) {
-      enPreview.textContent = "Fordítási hiba: " + e.message;
+      planTitle.textContent = "Tervezési hiba";
+      planDetail.textContent = e.message;
     }
   });
 
-  // --- Aszinkron Generálás (nincs 100 mp időkorlát) ---
+  // --- Futtatás ---
   btnRun.addEventListener("click", runGen);
   btnAbort.addEventListener("click", async () => {
     cancelRequested = true;
-    if (activeJobId) {
-      try { await fetch(api(`/api/job/${activeJobId}/cancel`), { method: "POST" }); } catch {}
-    }
+    if (activeJobId) { try { await fetch(api(`/api/job/${activeJobId}/cancel`), { method: "POST" }); } catch {} }
   });
-
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   async function runGen() {
     const startUrl = api("/api/job/start");
     if (!startUrl) return setBox(statusBox, "Előbb illeszd be felül a Colab linket!", "err");
     const prompt = promptInput.value.trim();
-    if (!prompt && !restoreMode) return setBox(statusBox, "Írd le magyarul, mit készítsen!", "err");
+    if (!prompt) return setBox(statusBox, "Írd le magyarul, mit csináljon az AI!", "err");
     localStorage.setItem(URL_KEY, serverUrl.value.trim());
 
     const fd = new FormData();
     fd.append("prompt", prompt);
-    fd.append("auto_translate", autoTranslate.checked ? "true" : "false");
     fd.append("style", selectedStyle);
-    fd.append("strength", strengthRange.value);
     fd.append("steps", $("stepsInput").value || "28");
     fd.append("cfg", $("cfgInput").value || "5.5");
     fd.append("expand", $("expandInput").value || "12");
     fd.append("feather", $("featherInput").value || "16");
-    fd.append("ratio", ratioSelect.value || "3:4");
-    fd.append("variations", varSelect.value || "1");
+    fd.append("clip_thresh", $("clipThreshInput").value || "0.35");
+    fd.append("ratio", $("ratioSelect").value || "3:4");
+    fd.append("variations", $("varSelect").value || "1");
     fd.append("face_fix", $("chkFaceFix").checked ? "true" : "false");
     fd.append("hires_fix", $("chkHires").checked ? "true" : "false");
     fd.append("grain_match", $("chkGrain").checked ? "true" : "false");
-    fd.append("restore_mode", restoreMode ? "true" : "false");
-    fd.append("is_bg_edit", isBgEdit ? "true" : "false");
+    if ($("strengthOverride").value.trim()) fd.append("strength_override", $("strengthOverride").value.trim());
     if ($("seedInput").value.trim()) fd.append("seed", $("seedInput").value.trim());
     if ($("negInput").value.trim()) fd.append("negative", $("negInput").value.trim());
-    if (skinHex && !isBgEdit) fd.append("skin_hex", skinHex);
-
-    if (currentBlob) {
-      fd.append("file", currentBlob, "input.jpg");
-      if (!restoreMode) {
-        const mb = exportMaskBlob();
-        if (mb) fd.append("mask", mb, "mask.png");
-      }
-    }
+    if (currentBlob) fd.append("file", currentBlob, "input.jpg");
     if (faceBlob) {
       fd.append("face_ref", faceBlob, "face.jpg");
       fd.append("face_scale", faceScaleRange.value);
     }
 
-    cancelRequested = false;
-    activeJobId = null;
-    btnRun.disabled = true;
-    btnAbort.classList.remove("hidden");
-    progWrap.classList.add("show");
-    progFill.style.width = "4%";
+    cancelRequested = false; activeJobId = null;
+    btnRun.disabled = true; btnAbort.classList.remove("hidden");
+    progWrap.classList.add("show"); progFill.style.width = "4%";
     const t0 = Date.now();
-    setBox(statusBox, "Feladat küldése a Colab GPU-nak...", "warn");
+    setBox(statusBox, "Kérés elküldve az AI-ügynöknek...", "warn");
 
     try {
       const startRes = await fetch(startUrl, { method: "POST", body: fd });
       const startJson = await startRes.json().catch(() => ({}));
-      if (!startRes.ok || !startJson.job_id) {
-        throw new Error(startJson.error || ("HTTP " + startRes.status));
-      }
-
+      if (!startRes.ok || !startJson.job_id) throw new Error(startJson.error || ("HTTP " + startRes.status));
       activeJobId = startJson.job_id;
       srvDot.className = "dot ok";
 
       let job = null;
       while (true) {
-        await sleep(1600);
+        await sleep(1500);
         const elapsed = Math.floor((Date.now() - t0) / 1000);
         const pollRes = await fetch(api(`/api/job/${activeJobId}`));
         if (!pollRes.ok) throw new Error("Kapcsolat hiba: HTTP " + pollRes.status);
         job = await pollRes.json();
 
         progFill.style.width = `${Math.max(5, job.progress || 5)}%`;
-        if (job.prompt_en) {
-          enPreview.textContent = `[${job.tr_engine || "AI"}] Angol prompt: ${job.prompt_en}`;
-          enPreview.classList.add("show");
+        if (job.plan_summary) {
+          planBox.classList.add("show");
+          planTitle.textContent = `${job.plan_summary} (${job.tr_engine || "AI"})`;
+          planDetail.textContent = job.prompt_en ? `Angol parancs: ${job.prompt_en}` : "";
         }
 
         if (job.status === "done") break;
@@ -1118,9 +686,7 @@
           setBox(statusBox, "Megszakítva.", "warn");
           return;
         }
-        if (job.status === "error") {
-          throw new Error(job.error || "Szerverhiba.");
-        }
+        if (job.status === "error") throw new Error(job.error || "Szerverhiba.");
         setBox(statusBox, `${job.stage || "Feldolgozás..."} (${elapsed} mp)`, "warn");
       }
 
@@ -1128,50 +694,52 @@
       for (let i = 0; i < (job.count || 1); i++) {
         const ir = await fetch(api(`/api/job/${activeJobId}/image/${i}`));
         if (!ir.ok) throw new Error("Kép letöltési hiba.");
-        const b = await ir.blob();
-        const dataUrl = await blobToDataUrl(b);
-        imgs.push({ dataUrl, seed: String((job.seeds && job.seeds[i]) || "") });
+        imgs.push({
+          dataUrl: await blobToDataUrl(await ir.blob()),
+          seed: String((job.seeds && job.seeds[i]) || "")
+        });
+      }
+
+      if (job.has_debug_mask) {
+        const mr = await fetch(api(`/api/job/${activeJobId}/mask`));
+        if (mr.ok) {
+          debugMaskImg.src = await blobToDataUrl(await mr.blob());
+          $("viewMask").classList.remove("hidden");
+        } else {
+          $("viewMask").classList.add("hidden");
+        }
+      } else {
+        $("viewMask").classList.add("hidden");
       }
 
       const elapsed = Math.round((Date.now() - t0) / 1000);
-      lastVariations = imgs;
-      activeVarIdx = 0;
+      lastVariations = imgs; activeVarIdx = 0;
       renderVariationStrip(elapsed);
       selectVariation(0, elapsed);
 
-      setBox(statusBox, `Elkészült ${imgs.length} db HD kép ${elapsed} mp alatt.`, "ok");
+      setBox(statusBox, `Kész! (${imgs.length} db kép, ${elapsed} mp)`, "ok");
       for (const it of imgs) {
         await saveItem({
           id: Date.now() + Math.floor(Math.random() * 1000),
-          prompt: prompt || "Fotó feljavítás",
-          seed: it.seed,
-          dataUrl: it.dataUrl,
-          date: new Date().toLocaleString("hu-HU"),
+          prompt, seed: it.seed, dataUrl: it.dataUrl, date: new Date().toLocaleString("hu-HU")
         });
       }
       renderGallery();
     } catch (e) {
       setBox(statusBox, "Hiba: " + e.message, "err");
     } finally {
-      activeJobId = null;
-      btnRun.disabled = false;
-      btnAbort.classList.add("hidden");
+      activeJobId = null; btnRun.disabled = false; btnAbort.classList.add("hidden");
       setTimeout(() => progWrap.classList.remove("show"), 900);
     }
   }
 
-  // --- Variációk, Eredmény, Előtte/Utána, Visszafestés ---
+  // --- Eredmény nézetek ---
   function renderVariationStrip(elapsed) {
-    if (lastVariations.length <= 1) {
-      varStrip.classList.add("hidden");
-      varStrip.innerHTML = "";
-      return;
-    }
+    if (lastVariations.length <= 1) { varStrip.classList.add("hidden"); varStrip.innerHTML = ""; return; }
     varStrip.classList.remove("hidden");
     varStrip.innerHTML = lastVariations.map((v, i) => `
       <div class="var-thumb ${i === activeVarIdx ? "active" : ""}" data-vi="${i}">
-        <img src="${v.dataUrl}" alt="Változat ${i+1}" />
-        <span class="var-num">#${i+1}</span>
+        <img src="${v.dataUrl}" alt="Változat ${i+1}" /><span class="var-num">#${i+1}</span>
       </div>
     `).join("");
     varStrip.querySelectorAll("[data-vi]").forEach(el => el.addEventListener("click", () => {
@@ -1184,14 +752,8 @@
   function selectVariation(idx, elapsed) {
     const item = lastVariations[idx];
     if (!item) return;
-    activeVarIdx = idx;
-    lastResultDataUrl = item.dataUrl;
-    lastSeed = item.seed;
-    retouchDirty = false;
-
-    resultImg.src = item.dataUrl;
-    cmpAfter.src = item.dataUrl;
-    cmpBefore.src = currentDataUrl || item.dataUrl;
+    activeVarIdx = idx; lastResultDataUrl = item.dataUrl; lastSeed = item.seed; retouchDirty = false;
+    resultImg.src = item.dataUrl; cmpAfter.src = item.dataUrl; cmpBefore.src = currentDataUrl || item.dataUrl;
     resultInfo.textContent = `${elapsed} mp${item.seed ? " • Seed " + item.seed : ""}`;
     resultCard.classList.remove("hidden");
 
@@ -1203,8 +765,7 @@
     if (hasOrig) {
       const tmp = new Image();
       tmp.onload = () => {
-        retouchCanvas.width = tmp.naturalWidth;
-        retouchCanvas.height = tmp.naturalHeight;
+        retouchCanvas.width = tmp.naturalWidth; retouchCanvas.height = tmp.naturalHeight;
         rctx.drawImage(tmp, 0, 0);
       };
       tmp.src = item.dataUrl;
@@ -1215,26 +776,22 @@
   function setResultView(mode) {
     $("boxResult").classList.toggle("hidden", mode !== "result");
     $("boxCompare").classList.toggle("hidden", mode !== "compare");
+    $("boxMask").classList.toggle("hidden", mode !== "mask");
     $("boxRetouch").classList.toggle("hidden", mode !== "retouch");
     $("viewResult").className = "btn-sm" + (mode === "result" ? " btn-active" : "");
     $("viewCompare").className = "btn-sm" + (mode === "compare" ? " btn-active" : "");
+    $("viewMask").className = "btn-sm" + ($("viewMask").classList.contains("hidden") ? " hidden" : "") + (mode === "mask" ? " btn-active" : "");
     $("viewRetouch").className = "btn-sm" + (mode === "retouch" ? " btn-active" : "");
   }
   $("viewResult").addEventListener("click", () => {
-    if (retouchDirty) {
-      lastResultDataUrl = retouchCanvas.toDataURL("image/jpeg", 0.95);
-      resultImg.src = lastResultDataUrl;
-      cmpAfter.src = lastResultDataUrl;
-    }
+    if (retouchDirty) { lastResultDataUrl = retouchCanvas.toDataURL("image/jpeg", 0.95); resultImg.src = lastResultDataUrl; cmpAfter.src = lastResultDataUrl; }
     setResultView("result");
   });
   $("viewCompare").addEventListener("click", () => {
-    if (retouchDirty) {
-      lastResultDataUrl = retouchCanvas.toDataURL("image/jpeg", 0.95);
-      cmpAfter.src = lastResultDataUrl;
-    }
+    if (retouchDirty) { lastResultDataUrl = retouchCanvas.toDataURL("image/jpeg", 0.95); cmpAfter.src = lastResultDataUrl; }
     setResultView("compare");
   });
+  $("viewMask").addEventListener("click", () => setResultView("mask"));
   $("viewRetouch").addEventListener("click", () => setResultView("retouch"));
 
   cmpSlider.addEventListener("input", () => {
@@ -1242,7 +799,6 @@
     cmpAfterWrap.style.clipPath = `inset(0 0 0 ${v}%)`;
     cmpLine.style.left = v + "%";
   });
-
   $("retouchSize").addEventListener("input", () => $("retouchVal").textContent = $("retouchSize").value + " px");
 
   function restoreOriginalAt(e) {
@@ -1252,43 +808,29 @@
     const x = (e.clientX - rect.left) * scaleX;
     const y = (e.clientY - rect.top) * (retouchCanvas.height / rect.height);
     const rad = (Number($("retouchSize").value) * scaleX) / 2;
-    rctx.save();
-    rctx.beginPath();
-    rctx.arc(x, y, rad, 0, Math.PI * 2);
-    rctx.clip();
-    rctx.drawImage(imgCanvas, 0, 0, retouchCanvas.width, retouchCanvas.height);
-    rctx.restore();
+    rctx.save(); rctx.beginPath(); rctx.arc(x, y, rad, 0, Math.PI * 2); rctx.clip();
+    rctx.drawImage(imgCanvas, 0, 0, retouchCanvas.width, retouchCanvas.height); rctx.restore();
     retouchDirty = true;
   }
-  retouchCanvas.addEventListener("pointerdown", e => {
-    e.preventDefault(); retouchCanvas.setPointerCapture(e.pointerId);
-    retouchDrawing = true; restoreOriginalAt(e);
-  });
-  retouchCanvas.addEventListener("pointermove", e => {
-    if (!retouchDrawing) return; e.preventDefault(); restoreOriginalAt(e);
-  });
+  retouchCanvas.addEventListener("pointerdown", e => { e.preventDefault(); retouchCanvas.setPointerCapture(e.pointerId); retouchDrawing = true; restoreOriginalAt(e); });
+  retouchCanvas.addEventListener("pointermove", e => { if (!retouchDrawing) return; e.preventDefault(); restoreOriginalAt(e); });
   retouchCanvas.addEventListener("pointerup", () => retouchDrawing = false);
   retouchCanvas.addEventListener("pointercancel", () => retouchDrawing = false);
 
   $("btnDownload").addEventListener("click", () => {
     const url = retouchDirty ? retouchCanvas.toDataURL("image/jpeg", 0.95) : lastResultDataUrl;
     if (!url) return;
-    const a = document.createElement("a");
-    a.href = url; a.download = `ai-hd-${Date.now()}.jpg`;
+    const a = document.createElement("a"); a.href = url; a.download = `ai-v3-${Date.now()}.jpg`;
     document.body.appendChild(a); a.click(); a.remove();
   });
-
   $("btnUseAsInput").addEventListener("click", () => {
     const url = retouchDirty ? retouchCanvas.toDataURL("image/jpeg", 0.95) : lastResultDataUrl;
     if (!url) return;
-    loadFromDataUrl(url);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    loadFromDataUrl(url); window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
   $("btnLockSeed").addEventListener("click", () => {
     if (!lastSeed) return;
-    $("seedInput").value = lastSeed;
-    setBox(statusBox, `Seed rögzítve: ${lastSeed}`, "ok");
+    $("seedInput").value = lastSeed; setBox(statusBox, `Seed rögzítve: ${lastSeed}`, "ok");
   });
 
   // --- Galéria ---
@@ -1300,9 +842,7 @@
       req.onerror = () => rej(req.error);
     });
   }
-  async function saveItem(it) {
-    try { const db = await openDb(); db.transaction(STORE, "readwrite").objectStore(STORE).put(it); } catch {}
-  }
+  async function saveItem(it) { try { const db = await openDb(); db.transaction(STORE, "readwrite").objectStore(STORE).put(it); } catch {} }
   async function getAll() {
     try {
       const db = await openDb();
@@ -1330,7 +870,6 @@
         </div>
       </div>
     `).join("");
-
     grid.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", () => {
       const it = items.find(x => x.id === Number(el.dataset.open));
       if (it) loadFromDataUrl(it.dataUrl);
@@ -1338,7 +877,7 @@
     grid.querySelectorAll("[data-dl]").forEach(el => el.addEventListener("click", () => {
       const it = items.find(x => x.id === Number(el.dataset.dl));
       if (!it) return;
-      const a = document.createElement("a"); a.href = it.dataUrl; a.download = `ai-hd-${it.id}.jpg`;
+      const a = document.createElement("a"); a.href = it.dataUrl; a.download = `ai-v3-${it.id}.jpg`;
       document.body.appendChild(a); a.click(); a.remove();
     }));
     grid.querySelectorAll("[data-rm]").forEach(el => el.addEventListener("click", async () => {
@@ -1358,7 +897,6 @@
   function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 
   renderGallery();
-  updateMaskUI();
 })();
 </script>
 </body>
